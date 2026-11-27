@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manaka – Home page</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='8' y='18' width='104' height='94' rx='28' fill='%231f5bff'/%3E%3Cpath d='M32 94V62a14 14 0 0 1 28 0V94' fill='none' stroke='white' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M60 94V62a14 14 0 0 1 28 0V94' fill='none' stroke='%23bcd3ff' stroke-width='11' stroke-linecap='round'/%3E%3Crect x='34' y='6' width='11' height='26' rx='5.5' fill='%230a1d5c'/%3E%3Crect x='75' y='6' width='11' height='26' rx='5.5' fill='%230a1d5c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f8ff;--surface:#fff;--ink:#0a1633;--muted:#51607f;--line:#dbe5fb;
+  --blue:#1f5bff;--blue2:#0b3bd6;--sky:#8ab8ff;--tint:#e8efff;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#060c1e;--surface:#0e1731;--ink:#eaf0ff;--muted:#9aa9cc;--line:#1d2a4f;--tint:#12214a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#060c1e;--surface:#0e1731;--ink:#eaf0ff;--muted:#9aa9cc;--line:#1d2a4f;--tint:#12214a;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.55 Figtree,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--sky),var(--blue));transform:scaleX(0);transform-origin:0 50%;z-index:70}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:.55rem;font:800 1.7rem "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.logo svg{width:42px;height:42px;flex:none}
+.lg-r{fill:var(--ink);stroke:var(--bg);stroke-width:3}
+footer .lg-r{stroke:var(--surface)}
+nav{display:flex;gap:1.8rem;font-weight:600;color:var(--muted)}
+nav a:hover{color:var(--blue)}
+@media (max-width:760px){nav{display:none}}
+
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border-radius:999px;border:0;font:600 1rem Figtree,sans-serif;cursor:pointer;background:var(--blue);color:#fff;box-shadow:0 10px 30px -10px var(--blue);transition:background .2s,box-shadow .2s;will-change:transform}
+.btn:hover{background:var(--blue2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:var(--tint)}
+.btn.sm{padding:.6rem 1.1rem;font-size:.95rem}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:5rem 0 6rem}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1.4px,transparent 1.4px);background-size:28px 28px;mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%)}
+.spot{position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,70%) var(--y,30%),rgba(31,91,255,.16),transparent 70%);pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:var(--sky);top:-120px;right:-80px}
+.b2{width:320px;height:320px;background:var(--blue);bottom:-140px;left:-60px;opacity:.28;animation-delay:-6s}
+@keyframes drift{to{transform:translate(-50px,60px) scale(1.15)}}
+.hero .wrap{position:relative;width:min(1320px,100% - 2.5rem);display:grid;gap:2.5rem;align-items:center;justify-items:center}
+.hero .wrap>div:first-child{width:100%;max-width:640px;margin-inline:auto;text-align:center}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem)}
+h1{font-size:clamp(2.8rem,7vw,5.2rem);font-weight:800}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em}
+.wi{display:inline-block}
+.hero p.lead{max-width:52ch;margin:1.4rem auto 2rem;color:var(--muted);font-size:1.15rem}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem}
+
+.stack{display:contents}
+.more{grid-column:1/-1;display:flex;justify-content:center;margin-top:1.2rem}
+.pl{position:relative;width:100%;max-width:300px}
+.fc{background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -30px rgba(11,59,214,.45)}
+@media (max-width:699px){.hero .wrap>div:first-child,.p3{order:-1}}
+@media (min-width:700px){
+  .hero .wrap{grid-template-columns:1fr 1fr}
+  .hero .wrap>div:first-child{grid-column:1/-1}
+  .p3{grid-column:1/-1;grid-row:2}
+  .p1{justify-self:end}.p2{justify-self:start}
+}
+@media (min-width:1180px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,600px) minmax(0,1fr);gap:2.5rem 2rem}
+  .hero .wrap>div:first-child{grid-column:2;grid-row:1}
+  .p1{grid-column:1;grid-row:1;margin-top:-3rem;justify-self:center}
+  .p2{grid-column:3;grid-row:1;margin-top:7rem;justify-self:center}
+  .p3{grid-column:2;grid-row:2}
+}
+.cover{height:170px;border-radius:22px 22px 0 0;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--blue) 0%,#6fa2ff 100%)}
+.cover::before,.cover::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.22)}
+.cover::before{width:180px;height:180px;right:-40px;top:-60px}
+.cover::after{width:110px;height:110px;left:30px;bottom:-50px;background:rgba(255,255,255,.14)}
+.date{position:absolute;left:16px;top:16px;background:#fff;color:var(--blue2);border-radius:14px;padding:.35rem .8rem;text-align:center;font:800 1.5rem/1 "Bricolage Grotesque",sans-serif}
+.date small{display:block;font:600 .75rem Figtree,sans-serif;color:var(--muted);margin-top:.15rem}
+.body{padding:1.1rem 1.2rem 1.3rem}
+.body h3{font-size:1.35rem}
+.meta{color:var(--muted);font-size:.95rem;margin:.3rem 0 1rem}
+.row{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.p1{max-width:250px}
+.p1 .cover{height:110px}
+.p1 .date{font-size:1.1rem;left:12px;top:12px}
+.p1 .body{padding:.8rem 1rem 1rem}
+.p1 h3{font-size:1.1rem}
+.p1 .meta{font-size:.85rem;margin:.2rem 0 .7rem}
+.p2{max-width:260px}
+.ico{flex:none;width:42px;height:42px;border-radius:12px;background:var(--tint);display:grid;place-items:center;color:var(--blue)}
+.ring{animation:ring 2.4s ease-in-out infinite;transform-origin:50% 12%}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(16deg)}20%{transform:rotate(-14deg)}30%{transform:rotate(10deg)}40%{transform:rotate(-6deg)}}
+.p2 b{display:block;line-height:1.2}.p2 span{font-size:.88rem;color:var(--muted)}
+.p3{width:auto}
+.av{display:flex}.av i{width:30px;height:30px;border-radius:50%;border:2px solid var(--surface);margin-left:-9px;background:var(--sky)}
+.av i:first-child{margin:0}.av i:nth-child(2){background:var(--blue)}.av i:nth-child(3){background:#4a86ff}
+
+/* Marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;background:var(--surface);padding:1.1rem 0}
+.mq div{display:flex;gap:3rem;width:max-content;animation:mq 28s linear infinite;font:800 1.6rem "Bricolage Grotesque",sans-serif;color:var(--blue)}
+.mq span{opacity:.9}.mq span:nth-child(even){color:var(--ink);opacity:.35}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:6rem 0}
+.head{max-width:620px;margin-bottom:3rem}
+.head h2{font-size:clamp(2rem,4.5vw,3.2rem)}
+.head p{color:var(--muted);margin:1rem 0 0}
+
+/* Bento */
+.bento{display:grid;gap:1.1rem;grid-template-columns:repeat(3,1fr)}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:1.6rem;overflow:hidden;position:relative;min-height:230px;transition:border-color .25s,transform .25s}
+.tile:hover{border-color:var(--sky);transform:translateY(-4px)}
+.tile.wide{grid-column:span 2}
+.tile h3{font-size:1.5rem;margin-bottom:.5rem}.tile p{margin:0;color:var(--muted);max-width:34ch}
+@media (max-width:820px){.bento{grid-template-columns:1fr}.tile.wide{grid-column:auto}}
+.form{margin-top:1.3rem;display:grid;gap:.6rem;max-width:340px}
+.ln{height:12px;border-radius:8px;background:var(--tint);position:relative;overflow:hidden}
+.ln::after{content:"";position:absolute;inset:0;background:var(--blue);transform-origin:0 50%;animation:type 3.6s ease-in-out infinite}
+.ln:nth-child(2)::after{animation-delay:.5s;right:30%}.ln:nth-child(3)::after{animation-delay:1s;right:55%}
+@keyframes type{0%{transform:scaleX(0)}45%,85%{transform:scaleX(1)}100%{transform:scaleX(0);transform-origin:100% 50%}}
+.chip{display:inline-flex;gap:.5rem;align-items:center;margin-top:1.3rem;padding:.55rem 1rem;border-radius:999px;background:var(--tint);color:var(--blue);font-weight:600}
+.bars{position:absolute;right:1.6rem;bottom:0;display:flex;align-items:flex-end;gap:10px;height:150px}
+.bars i{width:26px;border-radius:10px 10px 0 0;background:linear-gradient(var(--blue),var(--sky));height:var(--h);transform-origin:50% 100%}
+.bigico{position:absolute;right:1.4rem;bottom:1.2rem;width:90px;height:90px;border-radius:26px;background:var(--tint);color:var(--blue);display:grid;place-items:center}
+
+/* Événements */
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+.cw{position:relative}
+.cnav{display:none}
+@media (max-width:820px){
+  .chips{flex-wrap:nowrap;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:.2rem .1rem}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:none;white-space:nowrap}
+  .cw.ov .chips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+  .cw.can-prev .chips{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px);mask-image:linear-gradient(90deg,transparent,#000 44px)}
+  .cw.can-prev.can-next .chips{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
+  .cnav{position:absolute;top:50%;width:38px;height:38px;margin-top:-19px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 8px 18px -8px rgba(11,59,214,.5);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:2}
+  .cnav.prev{left:-4px}.cnav.next{right:-4px}
+  .cw.can-prev .cnav.prev,.cw.can-next .cnav.next{opacity:1;pointer-events:auto}
+  .cnav:hover{transform:scale(1.08)}
+}
+.chips button{padding:.55rem 1.2rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 .95rem Figtree,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chips button:hover{border-color:var(--blue)}
+.chips button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:flex;gap:1.2rem;align-items:flex-start;perspective:900px}
+.mc{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:1.2rem}
+.ev{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:24px;transform:translateY(var(--ty,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,box-shadow .35s,border-color .3s;will-change:transform}
+.ev:hover{--ty:-6px;border-color:var(--sky);box-shadow:0 34px 50px -30px rgba(11,59,214,.6)}
+.ev .cover::before{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.ev .cover::after{z-index:0;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.ev:hover .cover::before{transform:translate(-10%,12%) scale(1.18)}
+.ev:hover .cover::after{transform:translate(14%,-12%) scale(1.25)}
+.ev .date,.ev .tag{z-index:1}
+.info{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;padding:1.3rem 1.3rem 1.2rem;background:var(--surface);clip-path:circle(0% at 88% 10%);visibility:hidden;pointer-events:none;transition:clip-path .65s cubic-bezier(.2,.8,.2,1),visibility 0s .65s}
+.ev.show .info{clip-path:circle(150% at 88% 10%);visibility:visible;pointer-events:auto;transition:clip-path .65s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.info>*{opacity:0;transform:translateY(14px);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.ev.show .info>*{opacity:1;transform:none}
+.ev.show .info>:nth-child(1){transition-delay:.18s}.ev.show .info>:nth-child(2){transition-delay:.24s}.ev.show .info>:nth-child(3){transition-delay:.3s}.ev.show .info>:nth-child(4){transition-delay:.36s}.ev.show .info>:nth-child(5){transition-delay:.42s}
+.info h3{color:var(--blue);font-size:1.3rem}
+.info .meta{margin:0}
+.info .idesc{margin:.1rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.5}
+.info .row{width:100%;margin-top:auto}
+
+.ev .cover{aspect-ratio:16/9;height:auto;border-radius:0;cursor:pointer}
+.ev .cover::before{width:46%;height:auto;aspect-ratio:1;right:-10%;top:-46%}
+.ev .cover::after{width:30%;height:auto;aspect-ratio:1;left:10%;bottom:-34%}
+.ev .cover{background:linear-gradient(135deg,hsl(var(--hue) 90% 52%),hsl(calc(var(--hue) - 20) 95% 72%))}
+.ev .date{font-size:1.3rem}
+.tag{position:absolute;right:14px;top:14px;background:rgba(255,255,255,.9);color:var(--blue2);font-weight:600;font-size:.82rem;padding:.2rem .7rem;border-radius:999px}
+.ev h3{font-size:1.25rem}.hide{display:none}
+
+/* Boîtes de dialogue : détails d’événement et contact */
+dialog{width:min(860px,100% - 2rem);max-height:calc(100dvh - 2rem);padding:0;border:1px solid var(--line);border-radius:26px;background:var(--surface);color:var(--ink);overflow:hidden}
+#cdlg{width:min(540px,100% - 2rem)}
+dialog::backdrop{background:rgba(6,12,30,.6);backdrop-filter:blur(4px)}
+dialog[open]{animation:dlg .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes dlg{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.dg{position:relative;display:grid;grid-template-columns:48% minmax(0,1fr);max-height:calc(100dvh - 2rem)}
+.dl{position:relative;align-self:stretch;overflow:hidden;background:var(--tint);min-height:440px}
+.dl>div{position:absolute;inset:0;display:flex;flex-direction:column}
+.map{position:relative;flex:1;min-height:320px;overflow:hidden;background:var(--tint)}
+.map .mp{position:absolute;inset:0;width:100%;height:100%}
+.mb{fill:var(--surface)}.mw{fill:none;stroke:var(--sky);stroke-opacity:.5;stroke-width:34;stroke-linecap:round}.mpk{fill:var(--sky);fill-opacity:.25}.mr{fill:none;stroke:var(--tint);stroke-width:9;stroke-linecap:round}
+.pin{position:absolute;left:var(--px,52%);top:var(--py,44%);width:0;height:0}
+.pin i{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 6px 14px -4px rgba(11,59,214,.7)}
+.pin::before,.pin::after{content:"";position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;border:2px solid var(--blue);animation:ping 2.4s ease-out infinite}
+.pin::after{animation-delay:1.2s}
+@keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(4.2);opacity:0}}
+.mcap{position:absolute;left:14px;top:14px;background:var(--surface);color:var(--muted);font-size:.72rem;font-weight:600;padding:.2rem .65rem;border-radius:999px;border:1px solid var(--line)}
+.mcard{position:absolute;left:14px;right:14px;bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:.85rem 1rem;display:grid;gap:.55rem;box-shadow:0 14px 30px -18px rgba(11,59,214,.55)}
+.mcard b{display:block;line-height:1.25}.mcard>span{color:var(--muted);font-size:.88rem}
+.mcard .r2{display:flex;gap:.5rem;flex-wrap:wrap}
+.map.onl{background:linear-gradient(135deg,#1f5bff,#6fa2ff)}
+.map.onl::before,.map.onl::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.16)}
+.map.onl::before{width:70%;aspect-ratio:1;right:-20%;top:-10%}.map.onl::after{width:44%;aspect-ratio:1;left:-8%;bottom:14%}
+.onl svg{position:absolute;left:50%;top:38%;width:58%;translate:-50% -50%;filter:drop-shadow(0 16px 22px rgba(4,19,90,.3))}
+.rules{padding:1.7rem 1.4rem 1.4rem;overflow:auto}
+.rules h3{font-size:1.25rem}.rules .sb{margin:.2rem 0 .6rem;color:var(--muted);font-size:.9rem}
+.rl{display:flex;gap:.7rem;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.rl:last-child{border-bottom:0}
+.rl svg{flex:none;color:var(--blue);margin-top:2px}
+.rl b{display:block;font-size:.9rem}.rl span{display:block;color:var(--muted);font-size:.8rem;line-height:1.35}
+.bt{display:flex;gap:.6rem;flex-wrap:wrap}
+.soon{margin:0;font-size:.88rem;color:var(--blue)}
+.minfo{display:none;position:absolute;z-index:3;left:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--blue);font:800 1.2rem "Bricolage Grotesque",sans-serif;box-shadow:0 10px 22px -10px rgba(11,59,214,.6);cursor:pointer;place-items:center}
+.dg.done{grid-template-columns:1fr}
+.dg.done .dl{display:none}
+.dg.done .dr{padding:2rem 1.6rem}
+.dg.done .st3{max-width:560px;margin:0 auto}
+.rcp{width:100%;margin:.2rem 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left}
+.rcp div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:.6rem;padding:.55rem .95rem;border-bottom:1px solid var(--line)}
+.rcp div:last-child{border-bottom:0}
+.rcp dt{color:var(--muted);font-size:.88rem}
+.rcp dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.st3 .sm{font-size:.88rem}
+.dr{padding:2rem 2rem 1.8rem;overflow:auto;max-height:calc(100dvh - 2rem)}
+.dr>div,.dr>form{display:grid;gap:.8rem;align-content:start}
+.dr h2{font-size:1.8rem;padding-right:2.4rem}.dr h3{font-size:1.3rem;padding-right:2.4rem}
+.x{position:absolute;z-index:3;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1.3rem;cursor:pointer}
+.ld{margin:0;color:var(--muted);line-height:1.6}
+.facts{display:grid;gap:.45rem;font-size:.95rem;padding:.9rem 0;border-block:1px solid var(--line)}
+.facts div{display:flex;gap:.5rem;align-items:center}
+.org{color:var(--blue);font-weight:600;text-decoration:underline}
+.dr .btn{justify-self:start}
+.bk{justify-self:start;border:0;background:none;color:var(--blue);font-weight:600;cursor:pointer;padding:0}
+.st2 label,.cf label{display:block;font-weight:600;font-size:.9rem}
+.st2 label>input:not([type=checkbox]):not([type=radio]),.cf label>input,.cf label>select,.cf label>textarea{width:100%;margin-top:.3rem;padding:.65rem .85rem;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:400 .95rem Figtree,system-ui,sans-serif;outline:0}
+.st2 label>input:not([type=checkbox]):not([type=radio]):focus,.cf label>input:focus,.cf label>select:focus,.cf label>textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,91,255,.14)}
+.cf label>textarea{resize:vertical;min-height:110px}
+.cf label small{font-weight:400;color:var(--muted)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.seg2{display:flex;gap:.4rem}
+.seg2 label{position:relative;flex:1;cursor:pointer}
+.seg2 input{position:absolute;opacity:0;pointer-events:none}
+.seg2 span{display:block;text-align:center;padding:.5rem .6rem;border-radius:10px;border:1.5px solid var(--line);font-size:.88rem;font-weight:600;color:var(--muted);transition:background .2s,color .2s,border-color .2s}
+.seg2 input:checked + span{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg2 input:focus-visible + span{outline:3px solid var(--blue);outline-offset:2px}
+.st2 fieldset{border:1.5px solid var(--line);border-radius:14px;margin:0;padding:.6rem .9rem .8rem;display:grid;grid-template-columns:1fr 1fr;gap:.4rem .8rem}
+.st2 legend{font-weight:600;font-size:.9rem;padding:0 .4rem}
+.ck{display:flex!important;align-items:center;gap:.5rem;font-weight:400!important}
+.ck input{width:18px;height:18px;accent-color:var(--blue)}
+.ck small{color:var(--muted)}
+.ck:has(input:disabled){opacity:.55}
+.err{margin:0;color:#e5365b;font-size:.9rem}
+.st3,.cs2{text-align:center;justify-items:center}
+.st3 p{margin:0;color:var(--muted)}
+.cg{position:relative;padding:2rem 2rem 1.8rem;overflow:auto;max-height:calc(100dvh - 2rem)}
+.cs1,.cs2,.cf{display:grid;gap:.8rem}
+.cg h2{font-size:1.7rem;padding-right:2.4rem}
+.team{display:flex;align-items:center}
+.team i{width:38px;height:38px;border-radius:50%;overflow:hidden;margin-left:-10px;box-shadow:0 0 0 2px var(--surface)}
+.team i:first-child{margin-left:0}
+.team i svg{display:block;width:100%;height:100%}
+.team span{margin-left:.7rem;color:var(--muted);font-size:.9rem}
+.rs{list-style:none;margin:.2rem 0 0;padding:0;display:grid;gap:.45rem;font-size:.9rem;color:var(--muted)}
+.rs li{display:flex;align-items:center;gap:.55rem}
+.rs svg{flex:none;color:var(--blue)}
+.cf .btn{justify-self:start}
+.cnote{margin:0;font-size:.8rem;color:var(--muted)}
+.dr>div:not([hidden]),.dr>form:not([hidden]),.cs1:not([hidden]),.cs2:not([hidden]){animation:up .35s cubic-bezier(.2,.8,.2,1) both}
+.fl.bad{border-color:#e5365b;box-shadow:0 0 0 3px rgba(229,54,91,.12)}
+@keyframes ringpulse{0%{box-shadow:0 0 0 0 rgba(31,91,255,.55)}100%{box-shadow:0 0 0 26px rgba(31,91,255,0)}}
+.mk.glow{animation:ringpulse 1.1s ease-out 2}
+@media (max-width:640px){
+  .dg{display:flex;flex-direction:column;overflow:auto}
+  .dg.s2 .dr{order:1}.dg.s2 .dl,.dg.s3 .dl{order:2}
+  .dl{width:auto;height:auto;min-height:0;margin:0}
+  .dl>div{position:static}
+  .map{min-height:260px;flex:none}
+  .rules{padding:1.2rem 1.3rem;overflow:visible}
+  .dl,.dr{flex:none}
+  .dr,.cg{padding:1.2rem 1.3rem 1.5rem;max-height:none;overflow:visible}
+  .x{position:sticky;top:10px;right:auto;display:block;flex:none;margin:10px 10px -48px auto}
+  .f2,.st2 fieldset{grid-template-columns:1fr}
+  .minfo{display:grid}
+  .map:not(.open) .mcard{display:none}
+  .mcard{bottom:68px}
+}
+
+/* Stats */
+.stats{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr);text-align:center}
+.stats b{display:block;font:800 clamp(2.4rem,6vw,4.4rem)/1 "Bricolage Grotesque",sans-serif;color:var(--blue)}
+.stats span{color:var(--muted)}
+@media (max-width:620px){.stats{grid-template-columns:1fr}}
+
+/* Fonctionnalités (carrousel épinglé) */
+.feat{height:480vh;height:480dvh;padding:0}
+.fstage{position:sticky;top:calc(69px + env(safe-area-inset-top,0px));height:calc(100dvh - 69px - env(safe-area-inset-top,0px));display:grid;place-items:center}
+.fwrap{position:relative;width:min(1120px,100% - 4.2rem);height:min(640px,100% - 2rem)}
+.fcard{position:absolute;inset:0;overflow:hidden;border-radius:34px;background:var(--surface);border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(11,59,214,.5)}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding:3rem 3.5rem;opacity:0;visibility:hidden;transform:translateY(30px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s linear .5s}
+.slide::before{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at 82% 50%,rgba(31,91,255,.2),transparent 65%);pointer-events:none}
+.slide.rev::before{background:radial-gradient(520px circle at 18% 50%,rgba(31,91,255,.2),transparent 65%)}
+.slide.rev .fart{order:-1}
+.slide.past{transform:translateY(-30px)}
+.slide.act{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.txt,.fart{position:relative}
+.slide.act .txt>*{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+.slide.act .txt>:nth-child(2){animation-delay:.06s}.slide.act .txt>:nth-child(3){animation-delay:.12s}.slide.act .txt>:nth-child(4){animation-delay:.18s}.slide.act .txt>:nth-child(5){animation-delay:.24s}.slide.act .txt>:nth-child(6){animation-delay:.3s}
+.slide.act .fart{animation:up .9s cubic-bezier(.2,.8,.2,1) .15s both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.tags{display:flex;gap:.5rem;flex-wrap:wrap}
+.txt h3{font-size:clamp(1.8rem,3.4vw,2.9rem);color:var(--blue);margin:.9rem 0 .6rem}
+.txt p{color:var(--muted);margin:0 0 .9rem;max-width:46ch}
+.txt .sub{color:var(--ink);font-weight:600;font-size:1.15rem;margin-bottom:1rem}
+.txt .btn{margin-top:.5rem}
+.dots{position:absolute;left:calc(100% + .7rem);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.dots button{width:12px;height:12px;padding:0;border:0;border-radius:50%;background:var(--line);cursor:pointer;transition:all .3s}
+.dots button.done{background:var(--sky)}
+.dots button[aria-current="true"]{width:18px;height:18px;background:var(--blue);box-shadow:0 0 0 5px rgba(31,91,255,.18)}
+.dots .cnt{margin-top:.5rem;font-size:.85rem;color:var(--muted);white-space:nowrap}.dots .cnt b{color:var(--blue)}
+.fart{display:grid;place-items:center}
+.mk{width:100%;max-width:430px;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:1.2rem;box-shadow:0 30px 60px -30px rgba(11,59,214,.45)}
+.mt{display:block;font:800 1.1rem "Bricolage Grotesque",sans-serif}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.9rem}.mrow:first-child{margin-top:0}
+.pill{display:inline-block;padding:.2rem .8rem;border-radius:999px;background:var(--tint);color:var(--blue);font-size:.82rem;font-weight:600}
+.pill.on{background:var(--blue);color:#fff}
+.fl{border:1px solid var(--line);border-radius:12px;padding:.5rem .8rem;margin-top:.6rem;background:var(--surface)}
+.fl small{display:block;color:var(--muted);font-size:.72rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}.two .fl{margin:0}
+.big{font:800 2.6rem/1 "Bricolage Grotesque",sans-serif;margin:.8rem 0 .6rem}.big small{font:400 .9rem Figtree,sans-serif;color:var(--muted)}
+.meter{height:10px;border-radius:9px;background:var(--tint);overflow:hidden}.meter i{display:block;height:100%;width:62%;border-radius:9px;background:linear-gradient(90deg,var(--sky),var(--blue))}
+.spark{display:flex;align-items:flex-end;gap:7px;height:70px;margin:1rem 0 .6rem}.spark i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(var(--blue),var(--sky));height:var(--h)}
+.who{display:flex;align-items:center;gap:.6rem;padding:.3rem 0;font-size:.9rem;color:var(--muted)}.who i{width:24px;height:24px;border-radius:50%;background:var(--sky)}
+.flow{list-style:none;margin:.9rem 0 0;padding:0;display:grid;gap:.6rem}
+.flow li{display:flex;align-items:center;gap:.7rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:.92rem}
+.flow i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:600 .78rem Figtree,sans-serif}
+.flow li::after{content:"";margin-left:auto;flex:none;width:34px;height:20px;border-radius:99px;background:radial-gradient(circle at 75% 50%,#fff 7px,transparent 8px),var(--blue)}
+.tk{display:flex;gap:1rem;align-items:center}.tk small{color:var(--blue);font-weight:600;letter-spacing:.06em}
+.tk b{display:block;font:800 1.25rem "Bricolage Grotesque",sans-serif;margin:.2rem 0}.tk span{display:block;color:var(--muted);font-size:.9rem}.tk .pill{margin-top:.7rem;display:inline-block;color:#fff}
+.qr{flex:none;width:96px;height:96px;border-radius:10px;outline:1px solid var(--line)}
+.perks{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+@media (max-width:820px){
+  .slide,.slide.rev{grid-template-columns:1fr;gap:1rem;align-content:center;padding:1.3rem}
+  .fart,.slide.rev .fart{order:-1}.fart .mk{zoom:.72}.more2{display:none}
+}
+@media (max-height:680px){.more2{display:none}.slide{padding-block:1.6rem}}
+
+[hidden]{display:none!important}
+label.fl{display:block;cursor:text}
+.fl input{display:block;width:100%;margin-top:.1rem;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;outline:0}
+.fl input::placeholder{color:var(--muted);opacity:.7}
+.fl:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,91,255,.15)}
+.hint{color:var(--muted);font-size:.8rem}
+.seg{display:flex;gap:.4rem;margin-top:.35rem}
+.seg label{position:relative;flex:1;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none;width:1px}
+.seg span{display:block;text-align:center;padding:.3rem .5rem;border-radius:9px;border:1.5px solid var(--line);font-size:.85rem;font-weight:600;color:var(--muted);transition:background .2s,color .2s,border-color .2s}
+.seg input:checked + span{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg input:focus-visible + span{outline:3px solid var(--blue);outline-offset:2px}
+.amt{display:flex;align-items:center;gap:.5rem;margin-top:.5rem;padding-top:.5rem;border-top:1px dashed var(--line)}
+.amt em{font-style:normal;color:var(--muted);font-weight:600;font-size:.85rem}
+.note a{text-decoration:underline;color:var(--blue);font-weight:600}
+#pfb{width:0;transition:width .4s}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.okb{display:grid;gap:.7rem;justify-items:center;text-align:center;padding:.8rem 0}
+.okb p{margin:0;color:var(--muted)}
+.chk{width:54px;height:54px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:1.6rem;animation:pop .5s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{from{transform:scale(0)}}
+@media (max-width:1179px){.p1,.p2{display:none}}
+
+/* Fonctionnalités : sur petit écran, pas d’épinglage, la hauteur suit le contenu */
+@media (max-width:820px){
+  .feat{height:auto;padding:3rem 0}
+  .fstage{position:static;height:auto;display:block}
+  .fwrap{width:min(560px,100% - 2.5rem);height:auto;margin-inline:auto}
+  .fcard{position:static;overflow:visible;display:grid;gap:1.2rem;background:none;border:0;box-shadow:none;border-radius:0}
+  .slide,.slide.past,.slide.act{position:relative;inset:auto;opacity:1;visibility:visible;transform:none;transition:none;background:var(--surface);border:1px solid var(--line);border-radius:28px;overflow:hidden;padding:1.4rem;gap:1.2rem}
+  .slide .more2{display:block}
+  .slide .txt p{max-width:none}
+  .fart .mk{zoom:1;max-width:none;width:100%}
+  .dots{display:none}
+}
+
+/* Public cible */
+.c-s{fill:var(--surface)}.c-t{fill:var(--tint)}.c-b{fill:var(--blue)}.c-k{fill:var(--sky)}.c-w{fill:#fff}.c-l{stroke:var(--line);stroke-width:2}
+.audgrid{display:grid;gap:1.2rem;grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.audgrid{grid-template-columns:1fr;max-width:480px;margin-inline:auto}}
+.aud{position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:1.4rem 1.5rem 1.6rem;transition:transform .3s,border-color .3s}
+.aud::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(31,91,255,.14),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.aud:hover{transform:translateY(-6px);border-color:var(--sky)}.aud:hover::before{opacity:1}
+.aud>*{position:relative}
+.aud-art{min-height:170px;padding:1rem;display:grid;place-items:center;border-radius:20px;background:var(--tint);margin-bottom:1.8rem}
+.aud-art svg{width:min(78%,260px);height:auto;overflow:visible}
+.aud h3{font-size:1.5rem}
+.aud-lead{color:var(--muted);margin:.5rem 0 1rem}
+.aud ul{list-style:none;margin:0 0 1.5rem;padding:0;display:grid;gap:.65rem;flex:1}
+.aud li{display:flex;gap:.7rem}
+.aud li::before{content:"";flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.2 2.2 4.8-4.8' fill='none' stroke='%231f5bff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.aud-link{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;color:var(--blue);transition:gap .2s}
+.aud-link:hover{gap:.75rem}
+.aud-art .up,.aud-art .notif,.aud-art .hl{transform-box:fill-box}
+.aud-art .up{transform-origin:50% 100%;animation:grow 2.4s ease-in-out infinite alternate}
+@keyframes grow{from{transform:scaleY(.55)}}
+.aud-art .notif{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.aud-art .hl{transform-origin:50% 50%;animation:blip 2s ease-in-out infinite}
+@keyframes blip{50%{transform:scale(1.18)}}
+
+/* Témoignages */
+.tgrid{display:block}
+@media (max-width:900px){.tgrid{grid-template-columns:1fr}}
+.stars{display:inline-flex;gap:3px}
+.st{position:relative;display:block;width:var(--z,18px);height:var(--z,18px)}
+.st svg{position:absolute;inset:0;width:100%;height:100%;color:var(--line)}
+.st>span{position:absolute;inset:0 auto 0 0;overflow:hidden;width:var(--p)}
+.st>span svg{width:var(--z,18px);height:100%;color:#ffb400}
+.twall{display:grid;gap:1rem;min-width:0}
+.tmw{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ttrack{display:flex;gap:1rem;padding-right:1rem;width:max-content;animation:tmq 50s linear infinite}
+.tmw.rev .ttrack{animation-direction:reverse}.tmw:hover .ttrack{animation-play-state:paused}
+@keyframes tmq{to{transform:translateX(-50%)}}
+.tcard{margin:0;width:320px;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:.8rem}
+.thead{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.tcard blockquote{margin:0;flex:1;line-height:1.5}
+.tcard figcaption{display:flex;align-items:center;gap:.7rem}
+.tcard figcaption b{display:block;line-height:1.2}.tcard small{color:var(--muted)}
+.av2{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--tint);box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--line);font-style:normal}
+.av2 svg{display:block;width:100%;height:100%}
+
+/* Tarifs */
+.head.c{margin-inline:auto;text-align:center}
+.billing{display:inline-flex;padding:.3rem;border-radius:999px;background:var(--tint);margin-top:1.6rem}
+.billing button{border:0;background:transparent;color:var(--muted);font:600 .95rem Figtree,sans-serif;padding:.55rem 1.2rem;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
+.billing button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.billing em{font-style:normal;font-size:.8rem;margin-left:.4rem;opacity:.85}
+.plans{display:grid;gap:1.2rem;grid-template-columns:repeat(3,1fr);align-items:stretch}
+@media (max-width:900px){.plans{grid-template-columns:1fr;max-width:460px;margin-inline:auto}}
+.plan{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:2rem;transition:transform .3s,border-color .3s}
+.plan:hover{transform:translateY(-6px);border-color:var(--sky)}
+.plan h3{font-size:1.5rem}
+.plan .desc{color:var(--muted);margin:.4rem 0 1.4rem;min-height:3.1em}
+.price{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;margin-bottom:.4rem}
+.usd{margin:0 0 1.5rem;color:var(--muted);font-size:.95rem;min-height:1.5em}
+.note{grid-column:1/-1;text-align:center;color:var(--muted);font-size:.9rem;margin:.8rem 0 0}
+.price b{font:800 3rem/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.price span{color:var(--muted);font-size:.95rem}
+.plan ul{list-style:none;margin:0 0 2rem;padding:0;display:grid;gap:.75rem;flex:1}
+.plan li{display:flex;gap:.7rem;align-items:flex-start}
+.plan li::before{content:"";flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.2 2.2 4.8-4.8' fill='none' stroke='%231f5bff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan .btn{justify-content:center}
+.plan.pop{background:linear-gradient(160deg,var(--blue2),var(--blue));border-color:transparent;color:#fff;box-shadow:0 40px 70px -35px var(--blue)}
+.plan.pop .desc,.plan.pop .price span,.plan.pop .usd{color:rgba(255,255,255,.82)}
+.plan.pop li::before{background:rgba(255,255,255,.22) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan.pop .btn{background:#fff;color:var(--blue2);box-shadow:none}
+.plan.pop .btn:hover{background:var(--tint)}
+.badge{position:absolute;top:1.4rem;right:1.4rem;background:#fff;color:var(--blue2);font-weight:600;font-size:.82rem;padding:.2rem .8rem;border-radius:999px}
+
+/* CTA */
+.band{position:relative;overflow:hidden;border-radius:34px;padding:4rem 2rem;text-align:center;color:#fff;background:linear-gradient(120deg,var(--blue2),var(--blue) 55%,#4a86ff);background-size:200% 200%;animation:flow 9s ease-in-out infinite alternate}
+@keyframes flow{to{background-position:100% 50%}}
+.band::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:rgba(255,255,255,.1);right:-160px;top:-260px}
+.band h2{font-size:clamp(2rem,5vw,3.4rem);position:relative}
+.band p{max-width:46ch;margin:1rem auto 2rem;opacity:.9;position:relative}
+.band .btn{background:#fff;color:var(--blue2);box-shadow:0 14px 30px -12px rgba(0,0,0,.4);position:relative}
+footer{background:var(--surface);border-top:1px solid var(--line);padding:4rem 0 2rem;color:var(--muted);font-size:.95rem}
+.fgrid{display:grid;gap:2.5rem;grid-template-columns:1fr}
+@media (min-width:640px){.fgrid{grid-template-columns:repeat(4,1fr)}.fbrand{grid-column:1/-1}}
+@media (min-width:1000px){.fgrid{grid-template-columns:1.7fr repeat(4,1fr)}.fbrand{grid-column:auto}}
+.fbrand p{max-width:34ch;margin:1rem 0 1.4rem}
+.nl label{display:block;color:var(--ink);font-weight:600;margin-bottom:.6rem}
+.nlrow{display:flex;gap:.5rem;max-width:380px}
+.nlrow input{flex:1;min-width:0;padding:.7rem 1.1rem;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:400 .95rem Figtree,sans-serif}
+.nlrow input:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-color:var(--blue)}
+.nl small{display:block;min-height:1.4em;margin-top:.5rem;color:var(--blue)}
+.fcol h4{font:800 1rem "Bricolage Grotesque",sans-serif;color:var(--ink);margin:0 0 1rem}
+.fcol a{display:block;padding:.28rem 0;transition:color .2s,transform .2s}
+.fcol a:hover{color:var(--blue);transform:translateX(4px)}
+.fbot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:.9rem}
+.soc{display:flex;gap:.6rem}
+.soc a{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.soc a:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Manaka, accueil">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="18" width="104" height="94" rx="28" fill="#1f5bff"/><path d="M32 94V62a14 14 0 0 1 28 0V94" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 94V62a14 14 0 0 1 28 0V94" fill="none" stroke="#bcd3ff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><rect class="lg-r" x="34" y="6" width="11" height="26" rx="5.5"/><rect class="lg-r" x="75" y="6" width="11" height="26" rx="5.5"/></svg>
+      manaka
+    </a>
+    <nav aria-label="Navigation principale"><a href="#fonctionnement">Comment ça marche ?</a><a href="#evenements">Événements</a><a href="#fonctionnalites">Fonctionnalités</a><a href="#">Blog</a><a href="#tarifs">Tarifs</a></nav>
+    <a class="btn sm mag" href="#tarifs">Commencer</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="spot" id="spot"></div><div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <div>
+      <h1 data-split aria-label="Ne manquez plus aucun événement de ta ville.">Ne manquez plus aucun événement de ta ville.</h1>
+      <p class="lead">Manaka rassemble concerts, conférences, webinaire, festivals et tant d’autres dans un seul agenda. Publiez le vôtre en deux minutes, vos participants reçoivent un rappel.</p>
+      <div class="cta"><a class="btn mag" href="#evenements">Voir l’agenda</a><a class="btn ghost mag" href="#publier">Publier un événement</a></div>
+    </div>
+    <div class="stack" aria-hidden="false">
+      <div class="pl p1" data-d="18"><div class="fc" style="display:flex;gap:.8rem;align-items:center;padding:.9rem 1.1rem">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <div><b style="display:block;line-height:1.2">Kin Jazz Festival</b><span style="font-size:.88rem;color:var(--muted)">Sam. 14 nov · Kinshasa, Gombe</span></div>
+      </div></div>
+      <div class="pl p2" data-d="34"><div class="fc" style="display:flex;gap:.8rem;align-items:center;padding:.9rem 1.1rem">
+        <div class="ico"><svg class="ring" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
+        <div><b style="display:block;line-height:1.2">Rappel</b><span style="font-size:.88rem;color:var(--muted)">Salon de l’entrepreneuriat, demain 9h</span></div>
+      </div></div>
+      <div class="pl p3" data-d="50"><div class="fc" style="display:flex;align-items:center;gap:.7rem;padding:.7rem 1.1rem;font-weight:600">
+        <div class="av"><i></i><i></i><i></i></div><span>248 organisateurs</span>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="fonctionnement">
+  <div class="wrap">
+    <div class="head rv"><h2>Un agenda qui travaille pour vous.</h2><p>Les organisateurs publient, le public découvre, tout le monde reste informé.</p></div>
+    <div class="bento">
+      <article class="tile wide rv" id="publier"><h3>Publiez en deux minutes</h3><p>Titre, date, lieu, tarif : votre annonce est en ligne dès qu’elle est validée.</p>
+        <div class="form"><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></article>
+      <article class="tile rv"><h3>Un lien, c’est tout</h3><p>Partagez votre événement sur WhatsApp ou les réseaux.</p>
+        <span class="chip">manaka.com/kin-jazz</span></article>
+      <article class="tile rv"><h3>Rappels automatiques</h3><p>Chaque inscrit est prévenu avant le jour J.</p>
+        <div class="bigico"><svg class="ring" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div></article>
+      <article class="tile wide rv"><h3>Suivez vos inscriptions</h3><p>Voyez en direct combien de personnes s’intéressent à votre événement.</p>
+        <div class="bars" id="bars"><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:68%"></i><i style="--h:100%"></i></div></article>
+      <div class="more rv"><a class="btn mag" href="#publier">Publier un événement</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="evenements" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head rv"><h2>À venir sur Manaka</h2><p>Filtrez par catégorie. Les événements ci-dessous sont des exemples.</p></div>
+    <div class="cw rv" id="cw"><button class="cnav prev" type="button" aria-label="Catégories précédentes"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="chips" id="chips" role="group" aria-label="Catégories"></div><button class="cnav next" type="button" aria-label="Catégories suivantes"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6 4.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div class="grid" id="grid"></div>
+    <div class="more rv" style="margin-top:2.5rem"><a class="btn mag" href="#evenements">Voir l’agenda</a></div>
+  </div>
+</section>
+
+<section id="chiffres">
+  <div class="wrap stats">
+    <div class="rv"><b data-n="1200" data-s="+">0</b><span>événements publiés</span></div>
+    <div class="rv"><b data-n="48" data-s="">0</b><span>villes couvertes</span></div>
+    <div class="rv"><b data-n="25000" data-s="+">0</b><span>participants informés</span></div>
+  </div>
+</section>
+
+<section class="feat" id="fonctionnalites" aria-label="Fonctionnalités">
+  <div class="fstage" id="fstage"><div class="fwrap">
+    <div class="fcard">
+
+      <article class="slide act">
+        <div class="txt"><div class="tags"><span class="pill">Fonctionnalité #1</span></div>
+          <h3>Publiez votre événement en deux minutes</h3>
+          <p class="sub">De l’idée à l’annonce, sans prise de tête.</p>
+          <p>Titre, date, lieu, tarif : essayez le formulaire, votre annonce est prête en quelques clics.</p>
+          
+          <a class="btn" href="#publier">Publier un événement →</a></div>
+        <div class="fart"><form class="mk" id="pf" novalidate>
+          <div id="pfm">
+            <div class="mrow"><b class="mt">Nouvel événement</b><span class="pill" id="pfp">0/4 renseignés</span></div>
+            <label class="fl"><small>Titre</small><input id="pf-t" placeholder="Ex. Kin Jazz Festival" autocomplete="off"></label>
+            <div class="two"><label class="fl"><small>Date</small><input type="date" id="pf-d"></label><label class="fl"><small>Lieu</small><input id="pf-l" placeholder="Ville, quartier" autocomplete="off"></label></div>
+            <div class="fl"><small>Tarif</small>
+              <div class="seg" role="radiogroup" aria-label="Tarif"><label><input type="radio" name="tf" value="free"><span>Gratuit</span></label><label><input type="radio" name="tf" value="paid"><span>Montant</span></label></div>
+              <label class="amt" id="pf-a" hidden><input type="number" id="pf-n" min="0" step="500" inputmode="numeric" placeholder="Ex. 5000" aria-label="Montant en CDF"><em>CDF</em></label>
+              <input type="hidden" id="pf-tv"></div>
+            <div class="meter" style="margin-top:.9rem"><i id="pfb"></i></div>
+            <div class="mrow"><span class="hint" id="pfh">Remplissez les champs pour commencer</span><button class="btn sm" type="submit">Publier</button></div>
+          </div>
+          <div class="okb" id="pfo" hidden><span class="chk">✓</span><b class="mt" id="pft"></b><p>Votre annonce est prête. Créez un compte gratuit pour la mettre en ligne.</p>
+            <div class="mrow"><button class="btn ghost sm" type="button" id="pfr">Modifier</button><a class="btn sm" href="#tarifs">Commencer gratuitement</a></div></div>
+        </form></div>
+      </article>
+
+      <article class="slide rev">
+        <div class="txt"><div class="tags"><span class="pill">Fonctionnalité #2</span></div>
+          <h3>Suivez les inscriptions et réservations</h3>
+          <p class="sub">Sachez qui vient, en temps réel.</p>
+          <p>Chaque inscription ou réservation s’affiche en direct dans votre espace organisateur.</p>
+          <p class="more2">Le nombre de places restantes est toujours à jour.</p>
+          <a class="btn" href="#tarifs">Commencer gratuitement →</a></div>
+        <div class="fart"><div class="mk"><div class="mrow"><b class="mt">Inscriptions</b><span class="pill on">+12 aujourd’hui</span></div>
+          <div class="big">248<small> / 400 places</small></div><div class="meter"><i></i></div>
+          <div class="spark"><i style="--h:35%"></i><i style="--h:50%"></i><i style="--h:42%"></i><i style="--h:70%"></i><i style="--h:60%"></i><i style="--h:100%"></i></div>
+          <div class="who"><i></i>Grace K. s’est inscrite</div><div class="who"><i></i>Patrick M. a réservé 2 places</div></div></div>
+      </article>
+
+      <article class="slide">
+        <div class="txt"><div class="tags"><span class="pill">Fonctionnalité #3</span><span class="pill on">Offre Pro</span></div>
+          <h3>Personnalisez votre workflow</h3>
+          <p class="sub">Automatisez ce qui se passe après chaque inscription.</p>
+          <p>Avec l’offre Pro, choisissez vos étapes : confirmation, rappels, messages et canaux.</p>
+          <p class="more2">Un parcours créé une fois, répété pour chaque événement.</p>
+          <a class="btn" href="#tarifs">Découvrir l’offre Pro →</a></div>
+        <div class="fart"><div class="mk"><div class="mrow"><b class="mt">Mon workflow</b><span class="pill on">Pro</span></div>
+          <ol class="flow"><li><i>1</i>Inscription reçue</li><li><i>2</i>Email de confirmation</li><li><i>3</i>Rappel WhatsApp la veille</li><li><i>4</i>Message le jour J</li></ol></div></div>
+      </article>
+
+      <article class="slide rev">
+        <div class="txt"><div class="tags"><span class="pill">Fonctionnalité #4</span><span class="pill on">À venir</span></div>
+          <h3>Billetterie intégrée</h3>
+          <p class="sub">Vendez vos billets sans quitter Manaka.</p>
+          <p>Bientôt : vendez vos billets depuis votre page événement, avec QR code. Offrez aussi un lien d’affiliation personnalisé à ceux qui vous amènent du public.</p>
+          
+          <a class="btn" href="#nl">Être prévenu du lancement →</a></div>
+        <div class="fart"><div class="mk tk"><div><small>BILLET</small><b>Kin Jazz Festival</b><span>Sam. 14 nov · 18h00</span><span>Kinshasa, Gombe</span><span style="color:var(--blue);font-weight:600;margin-top:.5rem">Affiliation · manaka.com/b/grace</span><em class="pill on">Bientôt disponible</em></div><svg class="qr" viewBox="0 0 29 29" role="img" aria-label="QR code vers manaka.com" shape-rendering="crispEdges"><rect width="29" height="29" rx="1.2" fill="#fff"/><path fill="#0a1633" d="M2 2h7v1h-7zM10 2h1v1h-1zM16 2h3v1h-3zM20 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h3v1h-3zM18 3h1v1h-1zM20 3h1v1h-1zM26 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h2v1h-2zM14 4h1v1h-1zM16 4h1v1h-1zM20 4h1v1h-1zM22 4h3v1h-3zM26 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h3v1h-3zM14 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h3v1h-3zM26 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM11 6h2v1h-2zM14 6h1v1h-1zM16 6h3v1h-3zM20 6h1v1h-1zM22 6h3v1h-3zM26 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h3v1h-3zM18 7h1v1h-1zM20 7h1v1h-1zM26 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h7v1h-7zM12 9h2v1h-2zM15 9h1v1h-1zM18 9h1v1h-1zM2 10h2v1h-2zM6 10h3v1h-3zM12 10h1v1h-1zM14 10h2v1h-2zM21 10h1v1h-1zM23 10h4v1h-4zM4 11h2v1h-2zM7 11h1v1h-1zM10 11h1v1h-1zM15 11h4v1h-4zM22 11h2v1h-2zM25 11h1v1h-1zM4 12h3v1h-3zM8 12h2v1h-2zM11 12h2v1h-2zM17 12h3v1h-3zM21 12h1v1h-1zM23 12h2v1h-2zM2 13h1v1h-1zM6 13h1v1h-1zM10 13h2v1h-2zM14 13h1v1h-1zM16 13h1v1h-1zM21 13h2v1h-2zM24 13h2v1h-2zM2 14h3v1h-3zM6 14h1v1h-1zM8 14h2v1h-2zM13 14h1v1h-1zM15 14h3v1h-3zM19 14h3v1h-3zM23 14h4v1h-4zM2 15h1v1h-1zM4 15h4v1h-4zM9 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM6 16h6v1h-6zM13 16h5v1h-5zM20 16h5v1h-5zM4 17h4v1h-4zM10 17h4v1h-4zM15 17h1v1h-1zM17 17h6v1h-6zM24 17h2v1h-2zM2 18h2v1h-2zM5 18h1v1h-1zM7 18h3v1h-3zM12 18h1v1h-1zM14 18h2v1h-2zM18 18h7v1h-7zM10 19h2v1h-2zM15 19h2v1h-2zM18 19h1v1h-1zM22 19h1v1h-1zM2 20h7v1h-7zM12 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM2 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM22 21h5v1h-5zM2 22h1v1h-1zM4 22h3v1h-3zM8 22h1v1h-1zM10 22h2v1h-2zM13 22h1v1h-1zM15 22h2v1h-2zM18 22h7v1h-7zM26 22h1v1h-1zM2 23h1v1h-1zM4 23h3v1h-3zM8 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM17 23h5v1h-5zM24 23h3v1h-3zM2 24h1v1h-1zM4 24h3v1h-3zM8 24h1v1h-1zM12 24h6v1h-6zM19 24h2v1h-2zM23 24h1v1h-1zM25 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h4v1h-4zM15 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM21 25h5v1h-5zM2 26h7v1h-7zM10 26h2v1h-2zM14 26h2v1h-2zM17 26h1v1h-1zM19 26h2v1h-2zM24 26h3v1h-3z"/></svg></div></div>
+      </article>
+
+      <article class="slide">
+        <div class="txt"><div class="tags"><span class="pill">Fonctionnalité #5</span><span class="pill on">Participants</span></div>
+          <h3>Je ne suis pas organisateur</h3>
+          <p class="sub">Participez sans compte, sans rien rater.</p>
+          <p>Inscrivez-vous sans créer de compte et recevez vos rappels par email et WhatsApp.</p>
+          <p class="more2">Avec un compte (offre basique à faible coût) : SMS, préférences, organisateurs favoris, Google Agenda connecté, et plus.</p>
+          <a class="btn" href="#evenements">Voir l’agenda →</a></div>
+        <div class="fart"><div class="mk"><b class="mt">Je m’inscris à Kin Jazz Festival</b>
+          <div class="fl"><small>Email ou numéro WhatsApp</small>nom@exemple.com</div>
+          <div class="perks"><span class="pill on">Rappel email</span><span class="pill on">Rappel WhatsApp</span></div>
+          <div class="mrow"><b class="mt" style="font-size:.95rem">Avec un compte</b></div>
+          <div class="perks"><span class="pill">Rappels SMS</span><span class="pill">Google Agenda</span><span class="pill">Préférences</span><span class="pill">Organisateurs favoris</span></div></div></div>
+      </article>
+
+    </div>
+    <div class="dots" role="group" aria-label="Choisir une fonctionnalité">
+      <button type="button" aria-label="Fonctionnalité 1"></button><button type="button" aria-label="Fonctionnalité 2"></button><button type="button" aria-label="Fonctionnalité 3"></button><button type="button" aria-label="Fonctionnalité 4"></button><button type="button" aria-label="Fonctionnalité 5"></button>
+      <div class="cnt"><b id="fcount">1</b>/5</div>
+    </div>
+  </div></div>
+</section>
+
+<section id="public">
+  <div class="wrap">
+    <div class="head c rv"><h2>À qui s’adresse Manaka ?</h2><p>Que vous organisiez, participiez ou souhaitiez être vu, Manaka a une place pour vous.</p></div>
+    <div class="audgrid">
+      <article class="aud rv">
+        <div class="aud-art"><svg viewBox="0 0 240 150" aria-hidden="true">
+          <rect class="c-s c-l" x="24" y="16" width="136" height="118" rx="16"/><path class="c-b" d="M24 32a16 16 0 0 1 16-16h104a16 16 0 0 1 16 16v14H24z"/>
+          <g class="c-t"><rect x="40" y="62" width="18" height="14" rx="4"/><rect x="66" y="62" width="18" height="14" rx="4"/><rect x="92" y="62" width="18" height="14" rx="4"/><rect x="118" y="62" width="18" height="14" rx="4"/><rect x="40" y="86" width="18" height="14" rx="4"/><rect x="92" y="86" width="18" height="14" rx="4"/><rect x="118" y="86" width="18" height="14" rx="4"/><rect x="40" y="110" width="18" height="14" rx="4"/><rect x="66" y="110" width="18" height="14" rx="4"/></g>
+          <rect class="c-b hl" x="66" y="86" width="18" height="14" rx="4"/>
+          <g transform="translate(146 70)"><rect class="c-s c-l" width="76" height="62" rx="14"/><rect class="c-k" x="12" y="34" width="10" height="16" rx="3"/><rect class="c-k" x="28" y="24" width="10" height="26" rx="3"/><rect class="c-b up" x="44" y="12" width="10" height="38" rx="3"/></g>
+        </svg></div>
+        <h3>Organisateurs d’événements</h3>
+        <p class="aud-lead">Remplissez vos salles, sans y passer vos nuits.</p>
+        <ul><li>Publiez en deux minutes et partagez par lien</li><li>Suivez les inscriptions et réservations en direct</li><li>Des rappels automatiques pour que chacun se présente</li></ul>
+        <a class="aud-link" href="#publier">Publier un événement →</a>
+      </article>
+      <article class="aud rv">
+        <div class="aud-art"><svg viewBox="0 0 240 150" aria-hidden="true">
+          <rect class="c-s c-l" x="78" y="8" width="84" height="134" rx="18"/><rect class="c-t" x="92" y="22" width="56" height="10" rx="5"/>
+          <g class="notif"><rect class="c-b" x="40" y="44" width="160" height="46" rx="14"/><circle class="c-w" fill-opacity=".22" cx="64" cy="67" r="13"/><path class="c-w" d="M64 59a5.5 5.5 0 0 1 5.5 5.5c0 4.5 2 5.5 2 5.5h-15s2-1 2-5.5A5.5 5.5 0 0 1 64 59z"/><rect class="c-w" x="86" y="58" width="70" height="7" rx="3.5"/><rect class="c-w" fill-opacity=".6" x="86" y="72" width="48" height="6" rx="3"/></g>
+          <rect class="c-t" x="92" y="104" width="56" height="10" rx="5"/><rect class="c-t" x="92" y="120" width="36" height="10" rx="5"/>
+        </svg></div>
+        <h3>Participants d’événements</h3>
+        <p class="aud-lead">Trouvez la bonne sortie, n’en ratez plus aucune.</p>
+        <ul><li>Inscrivez-vous sans créer de compte</li><li>Rappels par email et WhatsApp</li><li>Avec un compte : favoris, SMS et Google Agenda</li></ul>
+        <a class="aud-link" href="#evenements">Voir l’agenda →</a>
+      </article>
+      <article class="aud rv">
+        <div class="aud-art"><svg viewBox="0 0 240 150" aria-hidden="true">
+          <path class="c-b" fill-opacity=".12" d="M120 0l76 150H44z"/>
+          <rect class="c-s c-l" x="50" y="40" width="140" height="64" rx="14"/><rect class="c-b" x="66" y="56" width="34" height="32" rx="9"/>
+          <path class="c-w" d="M83 61l3.4 6.9 7.6 1.1-5.5 5.4 1.3 7.6-6.8-3.6-6.8 3.6 1.3-7.6-5.5-5.4 7.6-1.1z"/>
+          <rect class="c-b" x="110" y="58" width="64" height="9" rx="4.5"/><rect class="c-k" x="110" y="74" width="44" height="7" rx="3.5"/>
+          <rect class="c-t" x="64" y="104" width="6" height="32" rx="3"/><rect class="c-t" x="170" y="104" width="6" height="32" rx="3"/>
+          <circle class="c-b hl" cx="190" cy="36" r="14"/><path class="c-w" d="M190 28l2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.4-4.2 6-.9z"/>
+        </svg></div>
+        <h3>Exposants et sponsors</h3>
+        <p class="aud-lead">Soyez là où se trouve votre public.</p>
+        <ul><li>Mises en avant sur l’agenda et à l’accueil</li><li>Un public ciblé par ville et par catégorie</li><li>Des partenariats directs avec les organisateurs</li></ul>
+        <a class="aud-link" href="#">Devenir partenaire →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="wrap">
+    <div class="head c rv"><h2>Des tarifs simples, sans surprise.</h2><p>Commencez gratuitement, passez à l’offre supérieure quand votre public grandit. Les tarifs affichés sont des exemples.</p>
+      <div class="billing" id="billing" role="group" aria-label="Périodicité de facturation"><button type="button" aria-pressed="true" data-p="m">Mensuel</button><button type="button" aria-pressed="false" data-p="a">Annuel<em>-20 %</em></button></div></div>
+    <div class="plans">
+      <article class="plan rv"><h3>Free</h3><p class="desc">Pour lancer votre premier événement.</p>
+        <div class="price"><b data-m="0" data-a="0">0</b><span>CDF / mois</span></div><p class="usd">Sans engagement</p>
+        <ul><li>2 événements par mois</li><li>Page publique et lien de partage</li><li>Jusqu’à 50 inscrits par événement</li></ul>
+        <a class="btn ghost" href="#publier">Commencer gratuitement</a></article>
+      <article class="plan pop rv"><span class="badge">Le plus choisi</span><h3>Starter</h3><p class="desc">Pour les organisateurs réguliers.</p>
+        <div class="price"><b data-m="5000" data-a="4000">5 000</b><span>CDF / mois</span></div><p class="usd">≈ 2,21 $ par mois</p>
+        <ul><li>10 événements par mois</li><li>Jusqu’à 500 inscrits par événement</li><li>Rappels automatiques</li><li>Statistiques de base</li></ul>
+        <a class="btn" href="#publier">Choisir Starter</a></article>
+      <article class="plan rv"><h3>Pro</h3><p class="desc">Pour les équipes et les grands événements.</p>
+        <div class="price"><b data-m="12500" data-a="10000">12 500</b><span>CDF / mois</span></div><p class="usd">≈ 5,52 $ par mois</p>
+        <ul><li>Événements et inscrits illimités</li><li>Mise en avant sur la page d’accueil</li><li>Statistiques avancées</li><li>Plusieurs avantages</li><li>Support prioritaire</li></ul>
+        <a class="btn ghost" href="#publier">Choisir Pro</a></article>
+      <p class="note">Équivalents en dollars indicatifs, calculés à environ 2 265 CDF pour 1 $ (taux susceptible de varier). <a href="#">En savoir plus.</a></p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap"><div class="band rv"><h2>Votre prochain événement mérite du monde.</h2><p>Créez votre annonce gratuitement et laissez Manaka s’occuper de la visibilité.</p><a class="btn mag" href="#publier">Publier maintenant</a></div></div>
+</section>
+<section id="temoignages">
+  <div class="wrap">
+    <div class="head c rv"><h2>Témoignages</h2><p>Ce qu’en disent les organisateurs, les participants et les sponsors. Avis d’exemple pour la maquette.</p></div>
+    <div class="tgrid">
+      <div class="twall">
+        <div class="tmw"><div class="ttrack" id="t1"></div></div>
+        <div class="tmw rev"><div class="ttrack" id="t2"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a class="logo" href="#top" aria-label="Manaka, accueil"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="18" width="104" height="94" rx="28" fill="#1f5bff"/><path d="M32 94V62a14 14 0 0 1 28 0V94" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 94V62a14 14 0 0 1 28 0V94" fill="none" stroke="#bcd3ff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><rect class="lg-r" x="34" y="6" width="11" height="26" rx="5.5"/><rect class="lg-r" x="75" y="6" width="11" height="26" rx="5.5"/></svg>manaka</a>
+        <p>La plateforme pour publier, découvrir et partager les événements.</p>
+        <form class="nl" id="nl"><label for="em">Recevez l’agenda de la semaine</label>
+          <div class="nlrow"><input id="em" type="email" required placeholder="vous@exemple.com" autocomplete="email"><button class="btn sm" type="submit">S’inscrire</button></div>
+          <small id="nlmsg" role="status"></small></form>
+      </div>
+      <div class="fcol"><h4>Produit</h4><a href="#evenements">Événements</a><a href="#fonctionnement">Fonctionnement</a><a href="#tarifs">Tarifs</a><a href="#fonctionnalites" data-goto="feat1">Publier un événement</a></div>
+      <div class="fcol"><h4>Organisateurs</h4><a href="#">Créer un compte</a><a href="#">Guide de publication</a><a href="#">Centre d’aide</a><a href="#">Partenariats</a></div>
+      <div class="fcol"><h4>Entreprise</h4><a href="#">À propos</a><a href="#">Blog</a><a href="#">Carrières</a><a href="#" data-contact>Nous contacter</a></div>
+      <div class="fcol"><h4>Légal</h4><a href="#">Conditions d’utilisation</a><a href="#">Confidentialité</a><a href="#">Cookies</a><a href="#">Mentions légales</a></div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Manaka. Tous droits réservés.</span>
+      <div class="soc">
+        <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.4 2 4 4.5 4.2"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="#" aria-label="X"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+
+<dialog id="cdlg" aria-labelledby="ct">
+  <div class="cg">
+    <button class="x" type="button" aria-label="Fermer" data-close>×</button>
+    <div class="cs1">
+      <div class="team" id="team"></div>
+      <h2 id="ct">Une question ? Écrivez-nous.</h2>
+      <p class="ld">Notre équipe lit chaque message et vous répond personnellement, en général sous 48 heures ouvrées.</p>
+      <form class="cf" id="cf">
+        <div class="f2"><label>Prénom<input name="fn" required autocomplete="given-name"></label><label>Nom<input name="ln" required autocomplete="family-name"></label></div>
+        <label>Email<input type="email" name="em" required autocomplete="email" placeholder="nom@exemple.com"></label>
+        <label>Numéro WhatsApp <small>(facultatif)</small><input type="tel" name="wa" autocomplete="tel" placeholder="+243 …"></label>
+        <label>Sujet<select name="sj"><option>Une question générale</option><option>Publier un événement</option><option>Offres et paiement</option><option>Partenariat ou publicité</option><option>Signaler un problème</option><option>Autre</option></select></label>
+        <label>Votre message<textarea name="ms" required minlength="10" placeholder="Dites-nous comment nous pouvons vous aider…"></textarea></label>
+        <ul class="rs">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Réponse sous 48 heures ouvrées</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Vos informations restent confidentielles</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aucun spam, aucune revente de vos données</li>
+        </ul>
+        <button class="btn" type="submit">Envoyer mon message</button>
+        <p class="cnote">Vos informations servent uniquement à vous répondre, conformément à notre politique de confidentialité.</p>
+      </form>
+    </div>
+    <div class="cs2" role="status" hidden>
+      <span class="chk">✓</span>
+      <h2>Merci <span id="cfn"></span> !</h2>
+      <p class="ld">Votre message est bien parti. Nous vous répondons à <b id="cfe"></b>, en général sous 48 heures ouvrées.</p>
+      <button class="btn ghost" type="button" data-close>Fermer</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var $$ = function(s,r){return Array.from((r||document).querySelectorAll(s))};
+
+  // Titre découpé en mots
+  $$('[data-split]').forEach(function(el){
+    el.innerHTML = el.textContent.trim().split(' ').map(function(w){return '<span class="w"><span class="wi">'+w+'</span></span>'}).join(' ');
+  });
+
+  // Bandeau de catégories
+  var cats = ['Concerts','Conférences','Festivals','Sport','Art','Business','Foires','Gastronomie','Tech'];
+  $('#mq').innerHTML = cats.concat(cats).map(function(c){return '<span>'+c+'</span>'}).join('');
+
+  // Événements d’exemple (illustrations aux couleurs de la marque)
+  var EVR = 2265;
+  var PIN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>', CLK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  function nf(x){return x.toLocaleString('fr-FR')}
+  function money(p){return p ? nf(p)+'\u00a0CDF' : 'Gratuit'}
+  function usd(p){return '≈\u00a0'+(p/EVR).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0$'}
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+  function placeOf(e){return e.l ? e.v+' · '+e.l : e.v}
+  var evs = [
+    {d:'14',m:'nov',t:'Kin Jazz Festival',c:'Musique',v:'Kinshasa',l:'Gombe',tm:'18:00',p:0,r:312,b:'Collectif Jazz Kin',h:222,s:'Une soirée de jazz live avec des artistes locaux et invités, dans une ambiance conviviale.',x:'Une grande soirée de jazz live réunissant artistes locaux et invités venus d’ailleurs, sur une scène en plein cœur de Gombe. Au programme : trois concerts, une jam session ouverte au public et un coin restauration. Entrée libre, dans la limite des places disponibles.'},
+    {d:'19',m:'nov',t:'Salon de l’entrepreneuriat',c:'Business',v:'Lubumbashi',l:'Centre-ville',tm:'09:00',p:5000,r:186,b:'Chambre des Jeunes Entrepreneurs',h:214,s:'Rencontres, ateliers et stands pour lancer et développer son activité.',x:'Stands, conférences et ateliers pratiques pour lancer ou développer son activité : financement, gestion, marketing et formalités. Les participants rencontrent des mentors, des banques et des entrepreneurs expérimentés, et repartent avec un plan d’action.'},
+    {d:'21',m:'nov',t:'Nuit de la rumba',c:'Musique',v:'Kinshasa',l:'Limete',tm:'20:00',p:7500,r:540,b:'Rumba Live',h:232,s:'Une nuit de musique et de danse pour célébrer la rumba.',x:'Une nuit entière de rumba live avec orchestres et danseurs, des grands classiques aux compositions récentes. Piste de danse, bar et espace restauration ouverts jusqu’au petit matin. Tenue décontractée, ambiance garantie.'},
+    {d:'26',m:'nov',t:'Kivu Tech Summit',c:'Tech',v:'Goma',l:'Himbi',tm:'09:30',p:12500,r:224,b:'Kivu Digital',h:205,s:'Conférences et démonstrations sur le numérique, les startups et l’innovation.',x:'Une journée de conférences, de démonstrations et de rencontres autour du numérique, des startups et de l’innovation dans la région. Intervenants nationaux et internationaux, espace d’exposition et sessions de mise en relation avec des investisseurs.'},
+    {d:'28',m:'nov',t:'Expo arts visuels',c:'Culture',v:'Kinshasa',l:'Gombe',tm:'10:00',p:0,r:98,b:'Galerie Libre',h:240,s:'Peintures, sculptures et photographies d’artistes de la scène locale.',x:'Peintures, sculptures et photographies d’une vingtaine d’artistes locaux, exposées dans une galerie du centre. Visite guidée à l’ouverture, rencontres avec les artistes et œuvres disponibles à la vente. Entrée libre pendant toute l’exposition.'},
+    {d:'05',m:'déc',t:'Forum de la jeunesse',c:'Business',v:'Kisangani',l:'Centre-ville',tm:'09:00',p:0,r:150,b:'Jeunesse Active',h:218,s:'Échanges, débats et ateliers pour les jeunes autour de l’emploi et de l’engagement.',x:'Débats, ateliers et témoignages autour de l’emploi, de l’engagement citoyen et de l’entrepreneuriat des jeunes. Des responsables d’institutions et de jeunes porteurs de projets échangent avec le public tout au long de la journée.'},
+    {d:'10',m:'déc',t:'Webinaire : vendre en ligne',c:'Webinaire',v:'En ligne',l:'',tm:'17:00',p:0,r:410,b:'Académie Digitale',h:200,s:'Une session en direct pour apprendre à présenter et vendre ses produits sur internet.',x:'Une session en direct de quatre-vingt-dix minutes pour apprendre à présenter ses produits, fixer ses prix et encaisser en ligne, même en partant de zéro. Exemples concrets, questions-réponses en direct et lien de rediffusion envoyé aux inscrits.'},
+    {d:'12',m:'déc',t:'Course solidaire',c:'Sport',v:'Kinshasa',l:'Gombe',tm:'07:00',p:2500,r:275,b:'Courir Ensemble',h:228,s:'Une course ouverte à tous pour soutenir une cause locale.',x:'Une course ouverte à tous, du débutant au coureur confirmé, pour soutenir une cause locale. Parcours de cinq kilomètres, échauffement collectif, ravitaillement et animations à l’arrivée. Les frais d’inscription sont reversés à l’association partenaire.'},
+    {d:'19',m:'déc',t:'Festival de la gastronomie',c:'Gastronomie',v:'Lubumbashi',l:'Centre-ville',tm:'12:00',p:5000,r:330,b:'Table du Katanga',h:210,s:'Dégustations, démonstrations de cuisine et producteurs à découvrir.',x:'Dégustations, démonstrations de cuisine et rencontres avec des producteurs pour célébrer la cuisine du Katanga et d’ailleurs. Concours de chefs, ateliers pour enfants et marché de produits locaux tout au long de la journée.'}
+  ].map(function(e){ e.date = new Date(2026, {nov:10,'déc':11}[e.m], +e.d); e.on = e.v==='En ligne'; return e; });
+  var grid = $('#grid');
+  var cardEls = evs.map(function(e,i){
+    var t = document.createElement('div');
+    t.innerHTML = '<article class="ev" data-c="'+e.c+'" style="--hue:'+e.h+'"><div class="cover"><div class="date">'+e.d+'<small>'+e.m+'</small></div><span class="tag">'+e.c+'</span></div>'+
+      '<div class="body"><h3>'+e.t+'</h3><p class="meta">'+placeOf(e)+'</p><div class="row"><b>'+money(e.p)+'</b><button class="btn sm ghost" type="button" data-open="'+i+'">Détails</button></div></div>'+
+      '<div class="info"><span class="pill">'+e.c+'</span><h3>'+e.t+'</h3><p class="meta">'+placeOf(e)+' · '+e.tm+'</p><p class="idesc">'+e.s+'</p><div class="row"><b>'+money(e.p)+'</b><button class="btn sm" type="button" data-open="'+i+'">Détails</button></div></div></article>';
+    return t.firstChild;
+  });
+  var curCat = 'Tous', lastN = 0;
+  function visibleCards(){ return cardEls.filter(function(el){ return curCat==='Tous' || el.dataset.c===curCat; }); }
+  function colCountH(){ return Math.max(1, Math.min(4, Math.floor((grid.clientWidth + 19) / (250 + 19)))); }
+  function placeCards(list){
+    var n = colCountH(), cols = [];
+    lastN = n; grid.innerHTML = '';
+    for(var i=0;i<n;i++){ var c = document.createElement('div'); c.className = 'mc'; grid.appendChild(c); cols.push(c); }
+    list.forEach(function(el){ var best = cols[0]; cols.forEach(function(c){ if(c.offsetHeight < best.offsetHeight) best = c; }); best.appendChild(el); });
+  }
+  placeCards(visibleCards());
+
+  // Filtres
+  var filters = ['Tous'].concat(Array.from(new Set(evs.map(function(e){return e.c}))));
+  var chips = $('#chips');
+  chips.innerHTML = filters.map(function(f,i){return '<button type="button" aria-pressed="'+(i===0)+'">'+f+'</button>'}).join('');
+  chips.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    $$('button',chips).forEach(function(x){x.setAttribute('aria-pressed', x===b)});
+    curCat = b.textContent;
+    var shown = visibleCards();
+    placeCards(shown);
+    if(window.gsap && !reduce) gsap.fromTo(shown,{opacity:0,y:24,scale:.96},{opacity:1,y:0,scale:1,duration:.5,stagger:.07,ease:'power3.out',clearProps:'transform'});
+  });
+
+  // Catégories : carrousel sur petit écran (une seule ligne, boutons précédent et suivant)
+  var cw = $('#cw'), cmq = matchMedia('(max-width: 820px)');
+  function cState(){
+    var max = chips.scrollWidth - chips.clientWidth, s = cmq.matches;
+    cw.classList.toggle('ov', s && max > 4 && chips.scrollLeft < max - 4);
+    cw.classList.toggle('can-prev', s && chips.scrollLeft > 4);
+    cw.classList.toggle('can-next', s && chips.scrollLeft < max - 4);
+  }
+  $('.cnav.prev', cw).addEventListener('click', function(){ chips.scrollBy({left: -chips.clientWidth*.7, behavior: reduce ? 'auto' : 'smooth'}); });
+  $('.cnav.next', cw).addEventListener('click', function(){ chips.scrollBy({left: chips.clientWidth*.7, behavior: reduce ? 'auto' : 'smooth'}); });
+  chips.addEventListener('scroll', cState, {passive:true});
+  chips.addEventListener('click', function(e){ var b = e.target.closest('button'); if(b && cmq.matches) b.scrollIntoView({inline:'nearest', block:'nearest', behavior: reduce ? 'auto' : 'smooth'}); });
+  addEventListener('resize', cState);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(cState);
+  cState();
+
+  // Cartes : inclinaison à la souris et voile blanc (description + Détails) ouvert depuis l’image
+  grid.addEventListener('pointermove', function(e){
+    if(e.pointerType!=='mouse') return;
+    var c = e.target.closest('.ev'); if(!c) return;
+    var r = c.getBoundingClientRect();
+    c.style.setProperty('--ry', ((e.clientX-r.left)/r.width-.5)*9+'deg');
+    c.style.setProperty('--rx', (-((e.clientY-r.top)/r.height-.5))*9+'deg');
+  });
+  grid.addEventListener('pointerover', function(e){
+    if(e.pointerType!=='mouse') return;
+    var c = e.target.closest('.ev'); if(c && e.target.closest('.cover')) c.classList.add('show');
+  });
+  grid.addEventListener('pointerout', function(e){
+    var c = e.target.closest('.ev');
+    if(c && !c.contains(e.relatedTarget)){ c.style.setProperty('--rx','0deg'); c.style.setProperty('--ry','0deg'); c.classList.remove('show'); }
+  });
+  grid.addEventListener('pointerup', function(e){
+    if(e.pointerType==='mouse') return;
+    var c = e.target.closest('.ev'); if(c && e.target.closest('.cover')) c.classList.toggle('show');
+  });
+  document.addEventListener('pointerdown', function(e){ $$('.ev.show').forEach(function(c){ if(!c.contains(e.target)) c.classList.remove('show'); }); });
+  var rzt; addEventListener('resize', function(){ clearTimeout(rzt); rzt = setTimeout(function(){ if(colCountH()!==lastN) placeCards(visibleCards()); }, 150); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ placeCards(visibleCards()); });
+
+  // Fiche détaillée d’un événement : plan, puis consignes et réservation, puis récapitulatif
+  var ICO = {
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    ticket:'<path d="M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 1 0-6V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',
+    parking:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9.5 17V7h3.5a3 3 0 0 1 0 6H9.5"/>',
+    cup:'<path d="M5 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 9h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/>',
+    wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/>',
+    access:'<circle cx="12" cy="4.5" r="1.8"/><path d="M5 9h14M12 9v6m0 0l-3 5m3-5l3 5"/>',
+    user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    ban:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+    refund:'<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>'
+  };
+  function rulesFor(e){
+    var L = [], c = e.c, free = !e.p;
+    L.push(['clock','Arrivée', e.on ? 'Connectez-vous 10 minutes avant le début pour tester votre son et votre image.' : 'Ouverture des portes 45 minutes avant le début. Arrivez tôt pour éviter l’attente.']);
+    L.push(['ticket','Accès', free ? 'Entrée libre, inscription recommandée pour garantir votre place.' : 'Confirmation d’inscription ou billet à présenter à l’entrée (QR code).']);
+    if(!e.on){
+      L.push(['parking','Parking','Stationnement à proximité, places limitées : pensez au covoiturage ou aux transports.']);
+      L.push(['cup','Collation', /Gastronomie|Musique|Foire/.test(c) ? 'Buvette et petite restauration sur place.' : 'Eau et café offerts à l’accueil. Restauration à prévoir.']);
+      L.push(['wifi','Wi-Fi', /Tech|Business/.test(c) ? 'Connexion Wi-Fi disponible pour les participants.' : 'Wi-Fi non garanti : prévoyez vos données mobiles.']);
+      L.push(['access','Accessibilité','Accès possible pour les personnes à mobilité réduite : prévenez l’organisateur à l’avance.']);
+      L.push(['user','Âge','Tout public. Les mineurs doivent être accompagnés d’un adulte.']);
+      L.push(['ban','Interdits','Armes, drogues, objets dangereux et enregistrements professionnels sans autorisation.']);
+    } else {
+      L.push(['wifi','Connexion','Une connexion internet stable est recommandée. Le lien de connexion est envoyé après l’inscription.']);
+      L.push(['user','Participation','Caméra facultative. Merci de couper votre micro pendant les présentations.']);
+      L.push(['clock','Replay','Un lien de rediffusion est envoyé aux inscrits après la session.']);
+    }
+    L.push(['refund','Annulation', free ? 'Prévenez l’organisateur si vous ne pouvez plus venir, pour libérer votre place.' : 'Conditions d’annulation et de remboursement fixées par l’organisateur.']);
+    return L;
+  }
+  function ic(k){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[k]+'</svg>'}
+  function when(e){return cap(e.date.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))+' · '+e.tm}
+  function mapSvg(i){
+    var r = (i*13)%30-15, dx = (i*37)%80-40, dy = (i*23)%60-30, b = '', xs = [-30,96,212,330], ys = [-30,100,228,356,484];
+    xs.forEach(function(x,a){ ys.forEach(function(y,c){
+      if((a+c+i)%7===3) return;
+      b += '<rect class="mb" x="'+x+'" y="'+y+'" width="'+(104+((a*c+i)%3)*8)+'" height="'+(112+((a+c)%2)*10)+'" rx="12"/>';
+    }); });
+    return '<svg class="mp" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate('+dx+' '+dy+') rotate('+r+' 200 280)"><path class="mw" d="M-80 430C40 380 120 470 240 400S380 300 520 330"/><ellipse class="mpk" cx="95" cy="120" rx="70" ry="48"/><ellipse class="mpk" cx="330" cy="470" rx="62" ry="40"/>'+b+'<path class="mr" d="M-40 90L440 470"/></g></svg>';
+  }
+  function mapPanel(e, i){
+    if(e.on) return '<div class="map onl"><span class="mcap">Événement en ligne</span><svg viewBox="0 0 120 100" aria-hidden="true"><rect x="14" y="14" width="92" height="58" rx="10" fill="#fff"/><circle cx="60" cy="43" r="17" fill="#1f5bff"/><path d="M55 35l15 8-15 8z" fill="#fff"/><rect x="48" y="76" width="24" height="6" rx="3" fill="#bcd3ff"/></svg><button class="minfo" type="button" aria-label="Informations" aria-expanded="false">i</button><div class="mcard"><b>Rendez-vous en ligne</b><span>Le lien de connexion vous est envoyé par email et WhatsApp après votre inscription.</span></div></div>';
+    var q = encodeURIComponent(e.l+' '+e.v+' RDC');
+    return '<div class="map" style="--px:'+(50+((i*7)%20-10))+'%;--py:'+(40+((i*5)%12-6))+'%">'+mapSvg(i)+'<span class="pin"><i></i></span><span class="mcap">Plan indicatif</span><button class="minfo" type="button" aria-label="Informations sur le lieu" aria-expanded="false">i</button>'+
+      '<div class="mcard"><b>'+e.l+', '+e.v+'</b><span>Adresse précise communiquée par l’organisateur à l’inscription.</span><div class="r2"><a class="btn sm ghost" href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">Voir sur la carte</a><a class="btn sm ghost" href="https://www.google.com/maps/dir/?api=1&destination='+q+'" target="_blank" rel="noopener">Itinéraire</a></div></div></div>';
+  }
+  var edlg = $('#dlg'), curEv;
+  function evStep(n){
+    ['st1','st2','st3'].forEach(function(s){$('.'+s,edlg).hidden = s!==n});
+    $('.lmap',edlg).hidden = n!=='st1'; $('.lrul',edlg).hidden = n==='st1';
+    var g = $('.dg',edlg); g.classList.remove('s1','s2','s3','done'); g.classList.add('s'+n.charAt(2)); if(n==='st3') g.classList.add('done');
+    $('.dr',edlg).scrollTop = 0; g.scrollTop = 0;
+  }
+  function openEv(i){
+    var e = evs[i]; curEv = e;
+    edlg.innerHTML = '<div class="dg s1"><button class="x" type="button" aria-label="Fermer" data-close>×</button>'+
+      '<div class="dl"><div class="lmap">'+mapPanel(e,i)+'</div><div class="lrul rules" hidden><h3>Consignes et conditions</h3><p class="sb">Bon à savoir avant de venir</p>'+rulesFor(e).map(function(r){return '<div class="rl">'+ic(r[0])+'<div><b>'+r[1]+'</b><span>'+r[2]+'</span></div></div>'}).join('')+'</div></div>'+
+      '<div class="dr">'+
+      '<div class="st1"><h2 id="dt">'+e.t+'</h2><p class="ld">'+e.x+'</p>'+
+      '<div class="facts"><div>'+CLK+when(e)+'</div><div>'+PIN+placeOf(e)+'</div><div><b>'+nf(e.r)+'</b>&nbsp;personnes déjà inscrites</div><div>Tarif :&nbsp;<b>'+money(e.p)+'</b>'+(e.p?'&nbsp;('+usd(e.p)+')':'')+'</div><div>Organisé par&nbsp;<a class="org" href="#">'+e.b+'</a></div></div>'+
+      '<div class="bt"><button class="btn" type="button" data-reserve>Réserver</button><a class="btn ghost" href="#" data-more>Tout lire</a></div><p class="soon" hidden>La page détaillée de cet événement arrive prochainement.</p></div>'+
+      '<form class="st2" hidden><button class="bk" type="button" data-back>← Retour aux détails</button><h3>Réserver ma présence</h3>'+
+      '<div class="f2"><label>Prénom<input name="fn" required autocomplete="given-name"></label><label>Nom<input name="ln" required autocomplete="family-name"></label></div>'+
+      '<label>Email<input type="email" name="em" required autocomplete="email" placeholder="nom@exemple.com"></label>'+
+      '<label>Numéro WhatsApp<input type="tel" name="wa" autocomplete="tel" placeholder="+243 …"></label>'+
+      '<div class="seg2" role="radiogroup" aria-label="Compte Manaka"><label><input type="radio" name="acc" value="0" checked><span>Sans compte</span></label><label><input type="radio" name="acc" value="1"><span>J’ai un compte Manaka</span></label></div>'+
+      '<fieldset><legend>Recevoir mon rappel par</legend>'+
+      '<label class="ck"><input type="checkbox" name="ch" value="Email" checked>Email</label>'+
+      '<label class="ck"><input type="checkbox" name="ch" value="WhatsApp">WhatsApp</label>'+
+      '<label class="ck acc"><input type="checkbox" name="ch" value="SMS" disabled>SMS <small>avec un compte</small></label>'+
+      '<label class="ck acc"><input type="checkbox" name="ch" value="Google Agenda" disabled>Google Agenda <small>avec un compte</small></label></fieldset>'+
+      '<p class="err" role="alert" hidden></p><button class="btn" type="submit">S’inscrire et recevoir un rappel</button></form>'+
+      '<div class="st3" role="status" hidden><span class="chk">✓</span><h3>C’est noté, <span id="fnm"></span> !</h3><p>Votre inscription est enregistrée. Voici votre récapitulatif.</p><dl class="rcp" id="rcp"></dl><p class="sm">Un message de confirmation vous est envoyé, puis un rappel avant l’événement.</p><button class="btn ghost sm" type="button" data-close>Fermer</button></div>'+
+      '</div></div>';
+    edlg.showModal();
+  }
+  grid.addEventListener('click', function(ev){ var o = ev.target.closest('[data-open]'); if(o) openEv(+o.dataset.open); });
+  edlg.addEventListener('click', function(ev){
+    if(ev.target===edlg || ev.target.closest('[data-close]')) return edlg.close();
+    if(ev.target.closest('.org')) ev.preventDefault();
+    if(ev.target.closest('[data-reserve]')){evStep('st2'); var i1 = $('.st2 input',edlg); if(i1) i1.focus()}
+    if(ev.target.closest('[data-back]')) evStep('st1');
+    if(ev.target.closest('[data-more]')){ev.preventDefault(); var nt = $('.soon',edlg); if(nt) nt.hidden = false;}
+    var mi = ev.target.closest('.minfo');
+    if(mi){ var mp = mi.closest('.map'), op = mp.classList.toggle('open'); mi.setAttribute('aria-expanded', op); mi.textContent = op ? '×' : 'i'; }
+  });
+  edlg.addEventListener('change', function(ev){
+    var f = ev.target.form; if(!f) return;
+    if(ev.target.name==='acc'){
+      var on = f.elements['acc'].value==='1';
+      $$('.acc input',f).forEach(function(i){i.disabled = !on; if(!on) i.checked = false});
+    }
+    f.elements['wa'].required = $$('input[name="ch"]:checked',f).some(function(i){return i.value==='WhatsApp' || i.value==='SMS'});
+  });
+  edlg.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var f = ev.target, chs = $$('input[name="ch"]:checked',f).map(function(i){return i.value}), er = $('.err',f);
+    if(!chs.length){er.textContent = 'Choisissez au moins un canal de rappel.'; er.hidden = false; return}
+    er.hidden = true;
+    var e = curEv, wa = f.elements['wa'].value.trim(), dl = $('#rcp');
+    var rows = [['Événement', e.t], ['Date et heure', when(e)], ['Lieu', e.on ? 'En ligne' : placeOf(e)],
+      ['Participant', f.elements['fn'].value.trim()+' '+f.elements['ln'].value.trim()], ['Email', f.elements['em'].value.trim()]];
+    if(wa) rows.push(['WhatsApp', wa]);
+    rows.push(['Compte', f.elements['acc'].value==='1' ? 'Compte Manaka' : 'Sans compte'], ['Rappels par', chs.join(', ')], ['Tarif', money(e.p)+(e.p ? ' ('+usd(e.p)+')' : '')]);
+    dl.innerHTML = '';
+    rows.forEach(function(r){ var d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = r[0]; b.textContent = r[1]; d.appendChild(a); d.appendChild(b); dl.appendChild(d); });
+    $('#fnm').textContent = f.elements['fn'].value.trim();
+    evStep('st3');
+  });
+
+  // Formulaire interactif de la fonctionnalité #1
+  var pf = $('#pf');
+  if(pf){
+    var pin = [$('#pf-t'), $('#pf-d'), $('#pf-l'), $('#pf-tv')], pfp = $('#pfp'), pfb = $('#pfb'), pfh = $('#pfh');
+    var pN = $('#pf-n'), pA = $('#pf-a'), pV = $('#pf-tv');
+    function tarifSync(){
+      var tf = pf.querySelector('input[name="tf"]:checked');
+      pV.value = !tf ? '' : tf.value==='free' ? 'free' : (+pN.value > 0 ? pN.value : '');
+      pV.dispatchEvent(new Event('input'));
+    }
+    $$('input[name="tf"]', pf).forEach(function(r){r.addEventListener('change', function(){ pA.hidden = r.value!=='paid'; if(r.value==='paid') pN.focus(); tarifSync(); })});
+    pN.addEventListener('input', tarifSync);
+    pin.forEach(function(i){i.addEventListener('input', function(){
+      i.closest('.fl').classList.remove('bad');
+      var n = pin.filter(function(x){return x.value.trim()}).length;
+      pfp.textContent = n + '/4 renseignés'; pfb.style.width = n*25 + '%';
+      pfh.textContent = n===4 ? 'Tout est prêt, publiez !' : n ? 'Encore ' + (4-n) + ' champ' + (4-n>1?'s':'') + '…' : 'Remplissez les champs pour commencer';
+    })});
+    pf.addEventListener('submit', function(e){
+      e.preventDefault();
+      var names = ['le titre','la date','le lieu','le tarif'], miss = [];
+      pin.forEach(function(x,i){ if(!x.value.trim()){ miss.push(i); x.closest('.fl').classList.add('bad'); } });
+      if(miss.length){
+        var k = miss[0], tf = pf.querySelector('input[name="tf"]:checked');
+        (k===3 ? (tf ? pN : pf.querySelector('input[name="tf"]')) : pin[k]).focus();
+        pfh.textContent = 'Il manque : ' + miss.map(function(i){return names[i]}).join(', ') + '.';
+        pf.classList.remove('shake'); void pf.offsetWidth; pf.classList.add('shake'); return;
+      }
+      $('#pft').textContent = pin[0].value.trim();
+      $('#pfm').hidden = true; $('#pfo').hidden = false;
+    });
+    $('#pfr').addEventListener('click', function(){$('#pfo').hidden = true; $('#pfm').hidden = false; pin[0].focus()});
+  }
+
+  // Lettre d’information
+  var nl = $('#nl');
+  nl.addEventListener('submit', function(e){
+    e.preventDefault();
+    $('#nlmsg').textContent = 'Merci, vous êtes inscrit à la lettre Manaka.';
+    nl.reset();
+  });
+
+  // Tarifs mensuel / annuel
+  var billing = $('#billing');
+  var RATE = 2265; // CDF pour 1 $ (taux indicatif)
+  function fmt(v){return Math.round(v).toLocaleString('fr-FR')}
+  billing.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    $$('button',billing).forEach(function(x){x.setAttribute('aria-pressed', x===b)});
+    var key = b.dataset.p;
+    $$('.price b').forEach(function(n){
+      var to = +n.dataset[key], o = {v:+(n.dataset.cur || n.dataset.m)}, usd = n.parentNode.nextElementSibling;
+      if(window.gsap && !reduce) gsap.to(o,{v:to,duration:.6,ease:'power2.out',onUpdate:function(){n.textContent = fmt(o.v)}});
+      else n.textContent = fmt(to);
+      n.dataset.cur = to;
+      if(+n.dataset.m){
+        n.nextElementSibling.textContent = key==='a' ? 'CDF / mois, facturé à l’année' : 'CDF / mois';
+        usd.textContent = '≈ ' + (to/RATE).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' $ par mois';
+      }
+    });
+  });
+
+  // Fonctionnalités épinglées : la scène reste fixe, le défilement change de diapositive
+  var feat = $('#fonctionnalites'), fst = $('#fstage'), slides = $$('.slide'), dots = $$('.dots button'), fcount = $('#fcount'), cur = -1;
+  function setSlide(i){
+    if(i === cur) return; cur = i;
+    slides.forEach(function(s,k){s.classList.toggle('act',k===i);s.classList.toggle('past',k<i);s.setAttribute('aria-hidden',k!==i)});
+    dots.forEach(function(d,k){d.setAttribute('aria-current',k===i);d.classList.toggle('done',k<i)});
+    fcount.textContent = i + 1;
+  }
+  function fgeo(){
+    return {r:feat.getBoundingClientRect(), top:parseFloat(getComputedStyle(fst).top)||0, range:feat.offsetHeight-fst.offsetHeight};
+  }
+  function fupdate(){
+    var g = fgeo(); if(g.range < 80) return; var p = Math.min(.9999, Math.max(0, (g.top-g.r.top)/g.range));
+    setSlide(Math.floor(p*slides.length));
+  }
+  addEventListener('scroll', fupdate, {passive:true}); addEventListener('resize', fupdate); fupdate();
+  dots.forEach(function(d,i){
+    d.addEventListener('click', function(){
+      var g = fgeo();
+      scrollTo({top: scrollY + g.r.top - g.top + (i+.5)/slides.length*g.range, behavior:'smooth'});
+    });
+  });
+
+  // Cartes « À qui s’adresse Manaka ? » : halo qui suit le curseur
+  $$('.aud').forEach(function(c){
+    c.addEventListener('pointermove', function(e){
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX-r.left)+'px'); c.style.setProperty('--my', (e.clientY-r.top)+'px');
+    });
+  });
+
+  // Témoignages (avis d’exemple) et notes en étoiles
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z" fill="currentColor"/></svg>';
+  function fm(v){return v.toFixed(1).replace('.',',')}
+  function starRow(v,z){
+    var h = '<span class="stars" style="--z:'+z+'px" role="img" aria-label="'+fm(v)+' sur 5">';
+    for(var i=0;i<5;i++) h += '<span class="st">'+STAR+'<span style="--p:'+Math.round(Math.max(0,Math.min(1,v-i))*100)+'%">'+STAR+'</span></span>';
+    return h + '</span>';
+  }
+  var revs = [
+    {n:'Grace K.',r:'Organisatrice · Kinshasa',t:'Organisateur',s:5,q:'J’ai publié mon concert en deux minutes, et les rappels ont rempli la salle.'},
+    {n:'Patrick M.',r:'Participant · Lubumbashi',t:'Participant',s:5,q:'Un rappel WhatsApp la veille : je n’oublie plus aucune sortie.'},
+    {n:'Aimée T.',r:'Exposante · Goma',t:'Sponsor',s:4,q:'Notre stand a été vu par le bon public, dans notre ville.'},
+    {n:'Jonathan L.',r:'Organisateur · Kisangani',t:'Organisateur',s:5,q:'Le suivi des inscriptions en direct m’évite les mauvaises surprises.'},
+    {n:'Sarah B.',r:'Participante · Kinshasa',t:'Participant',s:5,q:'J’ajoute tout à mon Google Agenda en un clic.'},
+    {n:'Marc D.',r:'Sponsor · Lubumbashi',t:'Sponsor',s:4,q:'Une vraie visibilité auprès des jeunes de la ville, pour un petit budget.'},
+    {n:'Esther N.',r:'Organisatrice · Goma',t:'Organisateur',s:5,q:'Simple et rapide. Mes participants adorent les rappels.'},
+    {n:'Cédric O.',r:'Participant · Kinshasa',t:'Participant',s:4,q:'Je trouve ce qui se passe ce week-end en quelques secondes.'}
+  ];
+  var AV = {
+    'Grace K.':{k:'#7a4a2e',s:'wrap',c:'#1f5bff',t:'#0b3bd6',b:'#bcd3ff'},
+    'Patrick M.':{k:'#5b3a24',s:'fade',t:'#ffffff',b:'#8ab8ff'},
+    'Aimée T.':{k:'#8d5a3b',s:'afro',t:'#1f5bff',b:'#e8efff'},
+    'Jonathan L.':{k:'#a8704a',s:'short',t:'#0a1d5c',b:'#bcd3ff',g:1},
+    'Sarah B.':{k:'#6b432b',s:'long',t:'#ffffff',b:'#8ab8ff'},
+    'Marc D.':{k:'#4e2f1c',s:'short',t:'#1f5bff',b:'#e8efff'},
+    'Esther N.':{k:'#8d5a3b',s:'wrap',c:'#0b3bd6',t:'#bcd3ff',b:'#1f5bff'},
+    'Cédric O.':{k:'#6b432b',s:'fade',t:'#0b3bd6',b:'#bcd3ff',g:1},
+    team1:{k:'#7a4a2e',s:'long',t:'#1f5bff',b:'#e8efff'},
+    team2:{k:'#5b3a24',s:'short',t:'#ffffff',b:'#bcd3ff'},
+    team3:{k:'#8d5a3b',s:'wrap',c:'#0b3bd6',t:'#0a1d5c',b:'#8ab8ff'}
+  };
+  function avatar(key){
+    var a = AV[key] || AV.team1, hair = '#14142b', back = '', front = '';
+    if(a.s==='afro') back = '<circle cx="32" cy="23" r="17.5" fill="'+hair+'"/>';
+    if(a.s==='long') back = '<path d="M16 30c0-14 7-21 16-21s16 7 16 21v22h-7V32H23v20h-7z" fill="'+hair+'"/>';
+    if(a.s==='short') front = '<path d="M20.5 27c0-10 5-15 11.5-15s11.5 5 11.5 15c-2-5-6-7-11.5-7s-9.5 2-11.5 7z" fill="'+hair+'"/>';
+    if(a.s==='fade') front = '<path d="M21 26c0-9 4-14 11-14s11 5 11 14c-2-4-6-6-11-6s-9 2-11 6z" fill="'+hair+'"/>';
+    if(a.s==='afro' || a.s==='long') front = '<path d="M19.5 27c1-10 5-15 12.5-15s11.5 5 12.5 15c-3-5-7-7-12.5-7s-9.5 2-12.5 7z" fill="'+hair+'"/>';
+    if(a.s==='wrap') front = '<path d="M19 26c0-9 5-15 13-15s13 6 13 15c-4-3-8-4-13-4s-9 1-13 4z" fill="'+a.c+'"/><path d="M19.5 25c4-3 8-4 12.5-4s8.5 1 12.5 4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><path d="M40 12c6-4 13 0 12 7-6 1-10-2-12-7z" fill="'+a.c+'"/>';
+    var gl = a.g ? '<g fill="none" stroke="#0a1633" stroke-width="1.4"><circle cx="27.5" cy="28" r="4.2"/><circle cx="36.5" cy="28" r="4.2"/><path d="M31.7 28h.6"/></g>' : '';
+    return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="'+a.b+'"/>'+back+
+      '<path d="M6 64c0-14 11-21 26-21s26 7 26 21z" fill="'+a.t+'"/><rect x="27" y="36" width="10" height="11" rx="4" fill="'+a.k+'"/>'+
+      '<ellipse cx="32" cy="28" rx="11" ry="13" fill="'+a.k+'"/><circle cx="21" cy="29" r="2.4" fill="'+a.k+'"/><circle cx="43" cy="29" r="2.4" fill="'+a.k+'"/>'+front+
+      '<circle cx="27.5" cy="28" r="1.5" fill="#0a1633"/><circle cx="36.5" cy="28" r="1.5" fill="#0a1633"/>'+gl+
+      '<path d="M27.5 34c2.5 3 6.5 3 9 0" fill="none" stroke="#0a1633" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  }
+  function tcard(x){
+    return '<figure class="tcard"><div class="thead">'+starRow(x.s,16)+'<span class="pill">'+x.t+'</span></div><blockquote>«\u00a0'+x.q+'\u00a0»</blockquote><figcaption><i class="av2">'+avatar(x.n)+'</i><span><b>'+x.n+'</b><small>'+x.r+'</small></span></figcaption></figure>';
+  }
+  function track(list){ var h = list.map(tcard).join(''); return h + '<div style="display:contents" aria-hidden="true">'+h+'</div>'; }
+  var t1 = $('#t1'), t2 = $('#t2');
+  if(t1 && t2){
+    t1.innerHTML = track(revs.slice(0,4)); t2.innerHTML = track(revs.slice(4));
+  }
+
+  // Formulaire de contact (boîte de dialogue)
+  var cdlg = $('#cdlg'), cf = $('#cf');
+  $('#team').innerHTML = ['team1','team2','team3'].map(function(k){return '<i>'+avatar(k)+'</i>'}).join('') + '<span>L’équipe Manaka</span>';
+  $$('[data-contact]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault(); cf.reset();
+      $('.cs1',cdlg).hidden = false; $('.cs2',cdlg).hidden = true;
+      cdlg.showModal();
+    });
+  });
+  cdlg.addEventListener('click', function(e){ if(e.target===cdlg || e.target.closest('[data-close]')) cdlg.close(); });
+  cf.addEventListener('submit', function(e){
+    e.preventDefault();
+    $('#cfn').textContent = cf.elements['fn'].value.trim();
+    $('#cfe').textContent = cf.elements['em'].value.trim();
+    $('.cs1',cdlg).hidden = true; $('.cs2',cdlg).hidden = false;
+  });
+
+  // Lien « Publier un événement » du footer : défilement animé jusqu’à la fonctionnalité #1
+  $$('[data-goto="feat1"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var top;
+      if(getComputedStyle(fst).position !== 'sticky') top = $('.slide', feat).getBoundingClientRect().top + scrollY - 90;
+      else { var g = fgeo(); top = scrollY + g.r.top - g.top + 0.5/slides.length*g.range; }
+      var done = false;
+      function arrive(){
+        if(done) return; done = true;
+        var f = $('#pf'); if(!f) return;
+        f.classList.remove('glow'); void f.offsetWidth; f.classList.add('glow');
+        var t = $('#pf-t'); if(t) t.focus({preventScroll:true});
+      }
+      scrollTo({top: top, behavior: reduce ? 'auto' : 'smooth'});
+      if('onscrollend' in window) addEventListener('scrollend', arrive, {once:true});
+      setTimeout(arrive, reduce ? 50 : 1800);
+    });
+  });
+
+  // Barre de progression
+  var bar = $('#bar');
+  function prog(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')'}
+  addEventListener('scroll',prog,{passive:true}); prog();
+
+  // Projecteur qui suit le curseur
+  var hero = $('#hero'), spot = $('#spot');
+  hero.addEventListener('pointermove', function(e){
+    var r = hero.getBoundingClientRect();
+    spot.style.setProperty('--x',(e.clientX-r.left)+'px'); spot.style.setProperty('--y',(e.clientY-r.top)+'px');
+  });
+
+  if(!window.gsap || reduce){
+    $$('[data-n]').forEach(function(n){n.textContent = Number(n.dataset.n).toLocaleString('fr-FR')+n.dataset.s});
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Séquence d’ouverture
+  var tl = gsap.timeline({defaults:{ease:'power4.out'}});
+  tl.from('header',{yPercent:-100,duration:.8})
+    .from('.wi',{yPercent:115,duration:1,stagger:.09},'-=.4')
+    .from('.lead,.cta',{y:24,opacity:0,duration:.8,stagger:.12},'-=.6')
+    .from('.pl',{y:70,opacity:0,scale:.9,rotate:function(i){return [-4,5,-3][i]},duration:1.1,stagger:.18,ease:'back.out(1.3)'},'-=.9');
+
+  // Flottement + parallaxe souris
+  $$('.pl .fc').forEach(function(el,i){
+    gsap.to(el,{y:'+=14',duration:2.4+i*.6,repeat:-1,yoyo:true,ease:'sine.inOut'});
+  });
+  hero.addEventListener('pointermove', function(e){
+    var nx = e.clientX/innerWidth-.5, ny = e.clientY/innerHeight-.5;
+    $$('.pl').forEach(function(p){
+      var d = +p.dataset.d;
+      gsap.to(p,{x:nx*d,y:ny*d,duration:.9,ease:'power2.out',overwrite:'auto'});
+    });
+  });
+
+  // Boutons magnétiques
+  $$('.mag').forEach(function(b){
+    b.addEventListener('pointermove', function(e){
+      var r = b.getBoundingClientRect();
+      gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.3});
+    });
+    b.addEventListener('pointerleave', function(){gsap.to(b,{x:0,y:0,duration:.7,ease:'elastic.out(1,.4)'})});
+  });
+
+  // Apparitions au défilement
+  $$('.rv').forEach(function(el){
+    gsap.from(el,{y:44,opacity:0,duration:.9,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+  gsap.from('#grid .ev',{y:50,opacity:0,duration:.8,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'#grid',start:'top 85%',once:true},clearProps:'transform,opacity'});
+  gsap.from('#bars i',{scaleY:0,duration:1,stagger:.1,ease:'elastic.out(1,.6)',scrollTrigger:{trigger:'#bars',start:'top 90%',once:true}});
+
+  // Compteurs
+  $$('[data-n]').forEach(function(n){
+    var o = {v:0}, end = +n.dataset.n;
+    gsap.to(o,{v:end,duration:2.2,ease:'power2.out',scrollTrigger:{trigger:n,start:'top 90%',once:true},
+      onUpdate:function(){n.textContent = Math.round(o.v).toLocaleString('fr-FR')+n.dataset.s}});
+  });
+})();
+</script>
+</body>
+</html>
